@@ -2424,6 +2424,751 @@ h2 em {
   }
 }
 
+/* ==========================================================================
+   Light-hero navbar modifier (for pages with light top CTA banner)
+   ========================================================================== */
+.site-header.is-light-hero:not(.is-scrolled) .nav-link,
+.site-header.is-light-hero:not(.is-scrolled) .nav-dropdown-trigger {
+  color: color-mix(in oklab, var(--vc-blue) 88%, var(--foreground));
+}
+
+.site-header.is-light-hero:not(.is-scrolled) .nav-link:hover,
+.site-header.is-light-hero:not(.is-scrolled) .nav-dropdown-trigger:hover,
+.site-header.is-light-hero:not(.is-scrolled) .nav-link.is-current,
+.site-header.is-light-hero:not(.is-scrolled) .nav-dropdown.is-open .nav-dropdown-trigger {
+  color: var(--primary);
+}
+
+.site-header.is-light-hero:not(.is-scrolled) .nav-toggle {
+  border-color: var(--border);
+  background: color-mix(in oklab, var(--card) 85%, transparent);
+  color: var(--foreground);
+}
+
+/* ==========================================================================
+   Shared sub-page Top CTA Hero (About & Career pages)
+   ========================================================================== */
+.page-cta-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  min-height: clamp(255px, 29vw, 310px);
+  background: var(--foreground);
+  color: var(--primary-foreground);
+}
+
+.page-cta-hero-light {
+  background: #ffffff;
+  color: var(--vc-blue);
+  border-bottom: 1px solid var(--border);
+}
+
+.page-cta-hero-bg,
+.page-cta-hero-shade {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.page-cta-hero-bg {
+  z-index: -2;
+  object-fit: cover;
+  object-position: center;
+}
+
+.page-cta-hero-bg-career {
+  object-position: right 42%;
+}
+
+.page-cta-hero-bg-contact {
+  object-position: right bottom;
+}
+
+.page-cta-hero-shade {
+  z-index: -1;
+  background: linear-gradient(
+    105deg,
+    color-mix(in oklab, var(--foreground) 90%, transparent) 0%,
+    color-mix(in oklab, var(--foreground) 72%, transparent) 55%,
+    color-mix(in oklab, var(--foreground) 48%, transparent) 100%
+  );
+}
+
+.page-cta-hero-shade-light {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.94) 0%,
+    rgba(255, 255, 255, 0.84) 44%,
+    rgba(255, 255, 255, 0.25) 78%,
+    rgba(255, 255, 255, 0.1) 100%
+  );
+}
+
+.page-cta-hero-shade-contact {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.94) 0%,
+    rgba(255, 255, 255, 0.86) 40%,
+    rgba(255, 255, 255, 0.32) 72%,
+    rgba(255, 255, 255, 0.12) 100%
+  );
+}
+
+.page-cta-hero-content {
+  position: relative;
+  z-index: 1;
+  padding-top: clamp(96px, 9.5vw, 112px);
+  padding-bottom: clamp(32px, 3.8vw, 44px);
+}
+
+.page-breadcrumb {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: color-mix(in oklab, var(--primary-foreground) 76%, transparent);
+}
+
+.page-breadcrumb a:hover {
+  color: var(--primary);
+}
+
+.page-breadcrumb [aria-current="page"] {
+  color: var(--primary);
+}
+
+.page-breadcrumb-dark {
+  color: var(--muted-foreground);
+}
+
+.page-cta-hero h1 {
+  max-width: 720px;
+  margin-bottom: 10px;
+  font-size: clamp(1.95rem, 3.6vw, 3rem);
+  font-weight: 700;
+  letter-spacing: 0.015em;
+}
+
+.page-cta-hero h1 em {
+  color: var(--primary);
+  font-style: normal;
+}
+
+.page-cta-hero-light h1 {
+  color: var(--vc-blue);
+}
+
+.page-cta-hero-copy {
+  max-width: 540px;
+  margin-bottom: 18px;
+  font-size: clamp(0.84rem, 1vw, 0.94rem);
+  line-height: 1.65;
+  color: color-mix(in oklab, var(--primary-foreground) 85%, transparent);
+}
+
+.page-cta-hero-copy-dark {
+  color: var(--muted-foreground);
+}
+
+.page-cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 18px;
+}
+
+.career-outline-btn {
+  border: 1.5px solid var(--vc-blue);
+  background: transparent;
+  color: var(--vc-blue);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.career-outline-btn:hover {
+  transform: translateY(-2px);
+  background: var(--vc-blue);
+  color: #ffffff;
+}
+
+/* ==========================================================================
+   Career Page — Application Form & Right Visual
+   ========================================================================== */
+.career-section {
+  background: var(--muted);
+}
+
+.career-form-section {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #f5f5f3;
+}
+
+.career-form-bg,
+.career-form-bg-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.career-form-bg {
+  z-index: -2;
+  object-fit: cover;
+  object-position: center bottom;
+}
+
+.career-form-bg-overlay {
+  z-index: -1;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.72) 0%,
+    rgba(255, 255, 255, 0.56) 50%,
+    rgba(255, 255, 255, 0.48) 100%
+  );
+}
+
+.career-form-full {
+  position: relative;
+  z-index: 1;
+}
+
+.career-form-open {
+  max-width: 840px;
+  margin-inline: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.career-open-header {
+  text-align: center;
+  margin-bottom: 34px;
+}
+
+.career-open-header .eyebrow {
+  justify-content: center;
+}
+
+.career-open-header h2 {
+  margin-bottom: 10px;
+  color: var(--vc-blue);
+  font-size: clamp(1.75rem, 3vw, 2.55rem);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.career-open-header .career-form-subtitle {
+  max-width: 580px;
+  margin: 0 auto;
+  color: color-mix(in oklab, var(--foreground) 78%, transparent);
+}
+
+.career-form-borderless input[type="text"],
+.career-form-borderless input[type="tel"],
+.career-form-borderless input[type="email"],
+.career-form-borderless textarea {
+  border: 0;
+  border-bottom: 1.5px solid color-mix(in oklab, var(--vc-blue) 42%, transparent);
+  border-radius: 0;
+  background: rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(4px);
+}
+
+.career-form-borderless input:focus,
+.career-form-borderless textarea:focus {
+  border-bottom-color: var(--primary);
+  background: rgba(255, 255, 255, 0.85);
+  box-shadow: none;
+}
+
+.career-file-drop-open {
+  border: 0;
+  border-bottom: 1.5px solid color-mix(in oklab, var(--vc-blue) 42%, transparent);
+  border-radius: 0;
+  background: rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(4px);
+}
+
+.career-file-drop-open:hover {
+  border-bottom-color: var(--primary);
+  background: rgba(255, 255, 255, 0.82);
+}
+
+.career-file-drop-open.has-file {
+  border-bottom-color: var(--vc-blue);
+  background: rgba(255, 255, 255, 0.78);
+}
+
+.career-submit-wrap {
+  display: flex;
+  justify-content: center;
+  margin-top: 8px;
+}
+
+.career-submit-wrap .career-submit-btn {
+  min-width: min(100%, 280px);
+}
+
+.career-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  align-items: stretch;
+  gap: clamp(32px, 5vw, 60px);
+}
+
+.career-form-card {
+  padding: clamp(26px, 4vw, 44px);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--card);
+  box-shadow: 0 18px 44px color-mix(in oklab, var(--foreground) 7%, transparent);
+}
+
+.career-form-card h2 {
+  margin-bottom: 10px;
+  color: var(--vc-blue);
+  font-size: clamp(1.65rem, 2.7vw, 2.35rem);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.career-form-subtitle {
+  margin-bottom: 26px;
+  color: var(--muted-foreground);
+  font-size: 0.88rem;
+  line-height: 1.7;
+}
+
+.career-form {
+  display: grid;
+  gap: 18px;
+}
+
+.career-field-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.career-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.career-field label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--vc-blue);
+}
+
+.career-field input[type="text"],
+.career-field input[type="tel"],
+.career-field input[type="email"],
+.career-field textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-body);
+  font-size: 0.88rem;
+  transition: border-color 180ms ease, box-shadow 180ms ease, background 180ms ease;
+}
+
+.career-field textarea {
+  resize: vertical;
+  min-height: 112px;
+}
+
+.career-field input:focus,
+.career-field textarea:focus {
+  outline: none;
+  border-color: var(--vc-blue);
+  background: #ffffff;
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--vc-blue) 16%, transparent);
+}
+
+.career-file-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.career-file-drop {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  padding: 14px 16px;
+  border: 1.5px dashed color-mix(in oklab, var(--vc-blue) 45%, var(--border));
+  border-radius: 8px;
+  background: color-mix(in oklab, var(--vc-blue) 4%, var(--background));
+  color: var(--foreground);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 180ms ease, background 180ms ease, transform 180ms ease;
+}
+
+.career-file-drop:hover {
+  border-color: var(--primary);
+  background: color-mix(in oklab, var(--primary) 6%, var(--background));
+  transform: translateY(-1px);
+}
+
+.career-file-drop.has-file {
+  border-style: solid;
+  border-color: var(--vc-blue);
+  background: color-mix(in oklab, var(--vc-blue) 8%, var(--background));
+}
+
+.career-file-icon {
+  display: grid;
+  flex: 0 0 auto;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  border-radius: 8px;
+  background: color-mix(in oklab, var(--vc-blue) 12%, transparent);
+  color: var(--vc-blue);
+}
+
+.career-file-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.career-file-text strong {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--foreground);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.career-file-text small {
+  font-size: 0.72rem;
+  color: var(--muted-foreground);
+}
+
+@keyframes shimmerSweep {
+  0% {
+    transform: translateX(-120%) skewX(-18deg);
+  }
+  100% {
+    transform: translateX(240%) skewX(-18deg);
+  }
+}
+
+@keyframes careerSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.career-submit-btn {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding: 0 28px;
+  margin-top: 4px;
+  border: 0;
+  border-radius: 8px;
+  background: linear-gradient(135deg, var(--primary) 0%, oklch(0.58 0.19 36) 50%, var(--vc-blue) 100%);
+  background-size: 180% 100%;
+  background-position: 0% 50%;
+  color: #ffffff;
+  font-family: var(--font-body);
+  font-size: 0.84rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 0 12px 28px color-mix(in oklab, var(--primary) 34%, transparent);
+  transition:
+    background-position 420ms ease,
+    transform 220ms ease,
+    box-shadow 220ms ease;
+}
+
+.career-submit-btn:hover:not(:disabled) {
+  background-position: 100% 50%;
+  transform: translateY(-2px);
+  box-shadow: 0 16px 34px color-mix(in oklab, var(--vc-blue) 36%, transparent);
+}
+
+.career-submit-btn:active:not(:disabled) {
+  transform: translateY(0) scale(0.985);
+}
+
+.career-submit-btn:disabled {
+  cursor: wait;
+  opacity: 0.88;
+}
+
+.career-submit-shimmer {
+  position: absolute;
+  inset: 0;
+  width: 42%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.34), transparent);
+  transform: translateX(-120%) skewX(-18deg);
+  pointer-events: none;
+}
+
+.career-submit-btn:hover:not(:disabled) .career-submit-shimmer {
+  animation: shimmerSweep 0.9s ease;
+}
+
+.career-submit-label {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.career-send-icon {
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.career-submit-btn:hover:not(:disabled) .career-send-icon {
+  transform: translate(4px, -3px) rotate(-8deg);
+}
+
+.career-spinner {
+  animation: careerSpin 0.8s linear infinite;
+}
+
+.career-success {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 14px;
+  padding: 36px 20px;
+  border-radius: 10px;
+  border: 1px solid color-mix(in oklab, var(--vc-blue) 24%, var(--border));
+  background: color-mix(in oklab, var(--vc-blue) 5%, var(--background));
+}
+
+.career-success-icon {
+  display: grid;
+  width: 64px;
+  height: 64px;
+  place-items: center;
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--whatsapp) 16%, transparent);
+  color: oklch(0.55 0.17 150);
+}
+
+.career-success h3 {
+  margin: 0;
+  color: var(--vc-blue);
+  font-size: 1.45rem;
+}
+
+.career-success p {
+  max-width: 440px;
+  margin: 0 0 8px;
+  color: var(--muted-foreground);
+  font-size: 0.88rem;
+  line-height: 1.75;
+}
+
+.career-success a {
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.career-visual {
+  position: relative;
+  overflow: hidden;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: #ffffff;
+  box-shadow: 0 18px 44px color-mix(in oklab, var(--foreground) 10%, transparent);
+  min-height: 460px;
+}
+
+.career-visual img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 520ms ease;
+}
+
+.career-visual:hover img {
+  transform: scale(1.035);
+}
+
+/* ==========================================================================
+   Contact Page — Office Details & Inquiry Form
+   ========================================================================== */
+.contact-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  align-items: start;
+  gap: clamp(30px, 5vw, 56px);
+}
+
+.contact-info-card {
+  padding: clamp(26px, 4vw, 42px);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--card);
+  box-shadow: 0 18px 44px color-mix(in oklab, var(--foreground) 7%, transparent);
+}
+
+.contact-info-card h2 {
+  margin-bottom: 10px;
+  color: var(--vc-blue);
+  font-size: clamp(1.55rem, 2.5vw, 2.2rem);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.contact-detail-list {
+  display: grid;
+  gap: 20px;
+  margin-top: 8px;
+}
+
+.contact-detail-item {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--border);
+}
+
+.contact-detail-item:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.contact-detail-icon {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border-radius: 10px;
+  background: color-mix(in oklab, var(--vc-blue) 10%, transparent);
+  color: var(--vc-blue);
+}
+
+.contact-detail-item strong {
+  display: block;
+  margin-bottom: 4px;
+  font-family: var(--font-display);
+  font-size: 0.86rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--vc-blue);
+}
+
+.contact-detail-item span,
+.contact-detail-item a {
+  color: var(--muted-foreground);
+  font-size: 0.88rem;
+  line-height: 1.65;
+  word-break: break-word;
+}
+
+.contact-detail-item a {
+  color: var(--foreground);
+  font-weight: 500;
+  transition: color 180ms ease;
+}
+
+.contact-detail-item a:hover {
+  color: var(--primary);
+}
+
+.contact-phones {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 4px;
+}
+
+@media (max-width: 900px) {
+  .career-grid,
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .career-visual {
+    min-height: 360px;
+  }
+
+  .page-cta-hero-shade-light,
+  .page-cta-hero-shade-contact {
+    background: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.9) 0%,
+      rgba(255, 255, 255, 0.8) 65%,
+      rgba(255, 255, 255, 0.62) 100%
+    );
+  }
+}
+
+@media (max-width: 650px) {
+  .page-cta-hero {
+    min-height: 245px;
+  }
+
+  .page-cta-hero-content {
+    padding-top: 90px;
+    padding-bottom: 28px;
+  }
+
+  .page-cta-hero h1 {
+    font-size: clamp(1.5rem, 6.2vw, 2.05rem);
+    line-height: 1.24;
+  }
+
+  .career-field-row {
+    grid-template-columns: 1fr;
+  }
+
+  .career-form-card h2,
+  .contact-info-card h2 {
+    font-size: clamp(1.38rem, 5.4vw, 1.75rem);
+  }
+
+  .career-visual {
+    min-height: 300px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
