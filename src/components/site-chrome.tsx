@@ -254,8 +254,9 @@ export function SiteHeader({
           <NavDropdown
             label="Our Services"
             items={[
-              { label: "Pre-Construction", href: "/#pre-construction" },
-              { label: "Construction", href: "/#construction" },
+              { label: "Pre Construction", href: "/#pre-construction" },
+              { label: "Ongoing Projects", href: "/#projects" },
+              { label: "Completed Projects", href: "/#projects" },
             ]}
             onNavigate={closeMenu}
           />
@@ -315,13 +316,7 @@ export function AboutShowcaseSection({ showReadMore = true }: { showReadMore?: b
             loading="lazy"
             decoding="async"
           />
-          <div className="about-image-caption">
-            <span className="caption-icon"><Building2 size={20} aria-hidden="true" /></span>
-            <span>
-              <strong>Built around your vision</strong>
-              <small>From the first plan to the finished build</small>
-            </span>
-          </div>
+
           <div className="turnover-card">
             <span>Growing with purpose</span>
             <strong>₹50 Cr</strong>
@@ -401,6 +396,14 @@ export function VisionMissionSection() {
 export function SiteFooter() {
   return (
     <footer className="site-footer" id="contact">
+      <img
+        className="footer-bg-sketch"
+        src="/vaishnavi-footer-bg.png"
+        alt=""
+        aria-hidden="true"
+        loading="lazy"
+        decoding="async"
+      />
       <div className="footer-surface">
         <div className="site-container footer-grid">
           <div className="footer-col footer-brand" data-reveal="fade-up">
@@ -416,7 +419,18 @@ export function SiteFooter() {
             </p>
             <div className="footer-socials" aria-label="Social media">
               <a
-                className="social-btn"
+                className="social-btn social-instagram"
+                href="#contact"
+                aria-label="Vaishnavi Construction on Instagram"
+              >
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                  <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+                </svg>
+              </a>
+              <a
+                className="social-btn social-facebook"
                 href="#contact"
                 aria-label="Vaishnavi Construction on Facebook"
               >
@@ -425,12 +439,23 @@ export function SiteFooter() {
                 </svg>
               </a>
               <a
-                className="social-btn"
+                className="social-btn social-youtube"
                 href="#contact"
-                aria-label="Vaishnavi Construction on LinkedIn"
+                aria-label="Vaishnavi Construction on YouTube"
               >
-                <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
-                  <path d="M6.94 5a2 2 0 1 1-4-.002 2 2 0 0 1 4 .002zM7 8.48H3V21h4V8.48zm6.32 0H9.34V21h3.94v-6.57c0-3.66 4.77-4 4.77 0V21H22v-7.93c0-6.17-7.06-5.94-8.72-2.91l.04-1.68z" />
+                <svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor" aria-hidden="true">
+                  <path d="M23.5 6.19a3.02 3.02 0 0 0-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.5A3.02 3.02 0 0 0 .5 6.19C0 8.07 0 12 0 12s0 3.93.5 5.81a3.02 3.02 0 0 0 2.12 2.14c1.88.5 9.38.5 9.38.5s7.5 0 9.38-.5a3.02 3.02 0 0 0 2.12-2.14C24 15.93 24 12 24 12s0-3.93-.5-5.81zM9.6 15.6V8.4l6.24 3.6-6.24 3.6z" />
+                </svg>
+              </a>
+              <a
+                className="social-btn social-whatsapp"
+                href="https://wa.me/919529928759"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Vaishnavi Construction on WhatsApp"
+              >
+                <svg viewBox="0 0 32 32" width="19" height="19" fill="currentColor" aria-hidden="true">
+                  <path d="M16.01 3.2c-7.07 0-12.8 5.73-12.8 12.8 0 2.26.59 4.46 1.71 6.4L3 29l6.77-1.78a12.75 12.75 0 0 0 6.24 1.6h.01c7.06 0 12.79-5.73 12.79-12.8 0-3.42-1.33-6.63-3.75-9.05A12.7 12.7 0 0 0 16.01 3.2zm0 23.43h-.01a10.6 10.6 0 0 1-5.41-1.48l-.39-.23-4.02 1.05 1.07-3.92-.25-.4a10.57 10.57 0 0 1-1.62-5.65c0-5.86 4.77-10.62 10.63-10.62 2.84 0 5.5 1.11 7.51 3.11a10.56 10.56 0 0 1 3.11 7.51c0 5.86-4.77 10.63-10.62 10.63zm5.83-7.96c-.32-.16-1.89-.93-2.18-1.04-.29-.11-.5-.16-.72.16-.21.32-.82 1.04-1.01 1.25-.19.21-.37.24-.69.08-.32-.16-1.35-.5-2.57-1.59-.95-.85-1.59-1.89-1.78-2.21-.19-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.19.21-.32.32-.53.11-.21.05-.4-.03-.56-.08-.16-.72-1.73-.98-2.37-.26-.62-.52-.54-.72-.55h-.61c-.21 0-.56.08-.85.4-.29.32-1.12 1.09-1.12 2.66s1.14 3.09 1.3 3.3c.16.21 2.25 3.44 5.46 4.82.76.33 1.36.53 1.82.67.77.24 1.46.21 2.01.13.61-.09 1.89-.77 2.16-1.52.27-.74.27-1.38.19-1.52-.08-.13-.29-.21-.61-.37z" />
                 </svg>
               </a>
             </div>

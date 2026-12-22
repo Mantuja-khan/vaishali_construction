@@ -87,9 +87,9 @@ function CareerPage() {
   return (
     <>
       <main id="top" className={revealReady ? "reveal-ready" : undefined}>
-        <SiteHeader activeRoute="career" headerTone="light-hero" />
+        <SiteHeader activeRoute="career" headerTone="dark-hero" />
 
-        <section className="page-cta-hero page-cta-hero-light" aria-labelledby="career-hero-title">
+        <section className="page-cta-hero" aria-labelledby="career-hero-title">
           <img
             className="page-cta-hero-bg page-cta-hero-bg-career"
             src="/vaishnavi-career-cta-bg.jpg"
@@ -97,28 +97,28 @@ function CareerPage() {
             aria-hidden="true"
             fetchPriority="high"
           />
-          <div className="page-cta-hero-shade page-cta-hero-shade-light" aria-hidden="true" />
+          <div className="page-cta-hero-shade" aria-hidden="true" />
           <div className="site-container page-cta-hero-content">
-            <nav className="page-breadcrumb page-breadcrumb-dark hero-animate" style={delayStyle(40)} aria-label="Breadcrumb">
+            <nav className="page-breadcrumb hero-animate" style={delayStyle(40)} aria-label="Breadcrumb">
               <Link to="/">Home</Link>
               <span aria-hidden="true">/</span>
               <span aria-current="page">Career</span>
             </nav>
-            <p className="eyebrow hero-animate" style={delayStyle(100)}>
+            <p className="eyebrow eyebrow-light hero-animate" style={delayStyle(100)}>
               <span /> Careers at Vaishnavi
             </p>
             <h1 id="career-hero-title" className="hero-animate" style={delayStyle(180)}>
               Build your future <em>with us.</em>
             </h1>
-            <p className="page-cta-hero-copy page-cta-hero-copy-dark hero-animate" style={delayStyle(260)}>
+            <p className="page-cta-hero-copy hero-animate" style={delayStyle(260)}>
               We are looking for dedicated civil engineers, site supervisors, and project leaders who take pride in precision and safety.
             </p>
             <div className="page-cta-actions hero-animate" style={delayStyle(340)}>
               <a className="button button-primary" href="#career-form">
                 Apply now <ArrowRight size={16} aria-hidden="true" />
               </a>
-              <Link className="button career-outline-btn" to="/about">
-                About Vaishnavi
+              <Link className="button button-text-light" to="/about">
+                About Vaishnavi <ArrowRight size={16} aria-hidden="true" />
               </Link>
             </div>
           </div>

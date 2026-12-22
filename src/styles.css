@@ -77,7 +77,7 @@
 :root {
   --radius: 0.75rem;
   --font-body: "Poppins", sans-serif;
-  --font-display: "Cinzel", serif;
+  --font-display: "Barlow Condensed", sans-serif;
   --background: oklch(0.99 0.004 85);
   --foreground: oklch(0.19 0.014 255);
   --card: oklch(1 0 0);
@@ -693,15 +693,17 @@ h1,
 h2,
 h3 {
   font-family: var(--font-display);
-  line-height: 1.18;
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: 0.01em;
 }
 
 .hero h1 {
-  max-width: 860px;
+  max-width: 820px;
   margin-bottom: 20px;
-  font-size: clamp(2.45rem, 4.7vw, 4.35rem);
-  font-weight: 700;
-  letter-spacing: 0.015em;
+  font-size: clamp(2.85rem, 5.4vw, 4.9rem);
+  font-weight: 800;
+  letter-spacing: 0.01em;
 }
 
 h1 em,
@@ -744,7 +746,7 @@ h2 em {
 
 .hero-facts {
   display: flex;
-  width: min(100%, 520px);
+  width: min(100%, 660px);
   margin-top: 44px;
   padding-top: 18px;
   border-top: 1px solid color-mix(in oklab, var(--primary-foreground) 28%, transparent);
@@ -811,9 +813,9 @@ h2 em {
 .commitment-card h2 {
   margin-bottom: 18px;
   color: var(--vc-blue);
-  font-size: clamp(1.8rem, 3.15vw, 2.75rem);
-  font-weight: 700;
-  letter-spacing: 0.02em;
+  font-size: clamp(2.05rem, 3.6vw, 3.2rem);
+  font-weight: 800;
+  letter-spacing: 0.015em;
 }
 
 .safety-header h2 {
@@ -1159,6 +1161,167 @@ h2 em {
 }
 
 /* ==========================================================================
+   Founder section (Steve Krug editorial arch + black bracket style)
+   ========================================================================== */
+.founder-section {
+  background: oklch(0.915 0.012 85);
+  color: oklch(0.18 0.012 255);
+}
+
+.founder-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  align-items: center;
+  gap: clamp(38px, 6.5vw, 88px);
+}
+
+.founder-portrait-stage {
+  position: relative;
+  width: min(100%, 340px);
+  aspect-ratio: 4 / 4.25;
+  margin-inline: auto;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.founder-arch {
+  position: absolute;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 78%;
+  height: 76%;
+  border-radius: 999px 999px 0 0;
+  background: linear-gradient(180deg, var(--primary) 0%, oklch(0.57 0.19 32) 100%);
+  z-index: 0;
+}
+
+.founder-frame-bracket {
+  position: absolute;
+  right: 2%;
+  bottom: 0;
+  left: 2%;
+  height: 44%;
+  border-right: 14px solid #0b0b0b;
+  border-bottom: 14px solid #0b0b0b;
+  border-left: 14px solid #0b0b0b;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.founder-photo-wrap {
+  position: relative;
+  z-index: 1;
+  width: 82%;
+  height: 92%;
+  margin-bottom: 14px;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.founder-photo-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  filter: grayscale(100%) contrast(1.08);
+}
+
+.founder-photo-fallback {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: linear-gradient(180deg, oklch(0.28 0.014 255 / 0.14) 0%, oklch(0.18 0.014 255 / 0.38) 100%);
+  color: oklch(0.22 0.014 255);
+  text-align: center;
+  padding: 18px;
+}
+
+.founder-photo-fallback span {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  opacity: 0.72;
+}
+
+.founder-copy {
+  max-width: 560px;
+}
+
+.founder-copy h2 {
+  margin: 0 0 8px;
+  color: #141414;
+  font-size: clamp(2.1rem, 3.6vw, 3.1rem);
+  font-weight: 800;
+  letter-spacing: 0.01em;
+}
+
+.founder-rating {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 22px;
+}
+
+.founder-stars {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  color: var(--primary);
+}
+
+.founder-rating-text {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: oklch(0.32 0.014 255);
+}
+
+.founder-quote {
+  margin: 0 0 14px;
+  font-size: clamp(0.88rem, 1.02vw, 0.96rem);
+  font-style: normal;
+  line-height: 1.76;
+  color: oklch(0.24 0.015 255);
+}
+
+.founder-quote-secondary {
+  margin-bottom: 20px;
+}
+
+.founder-signature {
+  display: block;
+  color: #1f1f1f;
+  margin-bottom: 10px;
+}
+
+.founder-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.founder-meta strong {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  color: var(--vc-blue);
+}
+
+.founder-meta span {
+  font-size: 0.78rem;
+  color: oklch(0.36 0.015 255);
+}
+
+/* ==========================================================================
    Vision & Mission section (arrow/chevron directional banner style)
    ========================================================================== */
 .vm-section {
@@ -1449,7 +1612,29 @@ h2 em {
 .project-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
+  gap: 20px;
+  align-items: start;
+}
+
+.project-image-card {
+  overflow: hidden;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: #ffffff;
+  box-shadow: 0 10px 26px color-mix(in oklab, var(--foreground) 7%, transparent);
+  transition: transform 280ms ease, box-shadow 280ms ease, border-color 280ms ease;
+}
+
+.project-image-card:hover {
+  transform: translateY(-4px);
+  border-color: color-mix(in oklab, var(--vc-blue) 45%, var(--border));
+  box-shadow: 0 18px 36px color-mix(in oklab, var(--foreground) 12%, transparent);
+}
+
+.project-image-card img {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
 .project-card {
@@ -1643,14 +1828,32 @@ h2 em {
    ========================================================================== */
 .site-footer {
   position: relative;
+  isolation: isolate;
+  overflow: hidden;
   background: #000000;
   color: #ffffff;
 }
 
+.footer-bg-sketch {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center bottom;
+  filter: invert(1) contrast(1.12);
+  mix-blend-mode: screen;
+  opacity: 0.24;
+  pointer-events: none;
+}
+
 .footer-surface {
-  background: #000000;
+  position: relative;
+  z-index: 1;
+  background: transparent;
   color: #ffffff;
-  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
 }
 
 .footer-grid {
@@ -1691,6 +1894,26 @@ h2 em {
   border-color: var(--primary);
   background: var(--primary);
   color: #ffffff;
+}
+
+.social-instagram:hover {
+  border-color: transparent;
+  background: linear-gradient(135deg, #f58529 0%, #dd2a7b 55%, #8134af 100%);
+}
+
+.social-facebook:hover {
+  border-color: #1877f2;
+  background: #1877f2;
+}
+
+.social-youtube:hover {
+  border-color: #ff0000;
+  background: #ff0000;
+}
+
+.social-whatsapp:hover {
+  border-color: #25d366;
+  background: #25d366;
 }
 
 .footer-heading {
@@ -2041,6 +2264,10 @@ h2 em {
     align-self: center;
   }
 
+  .project-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .project-card {
     min-height: 310px;
   }
@@ -2060,6 +2287,28 @@ h2 em {
 }
 
 @media (max-width: 768px) {
+  .founder-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    text-align: center;
+  }
+
+  .founder-portrait-stage {
+    width: min(100%, 270px);
+  }
+
+  .founder-copy {
+    margin-inline: auto;
+  }
+
+  .founder-rating {
+    justify-content: center;
+  }
+
+  .founder-signature {
+    margin-inline: auto;
+  }
+
   .vm-stack {
     gap: 20px;
   }
@@ -2181,16 +2430,16 @@ h2 em {
 
   .hero-facts > div {
     flex: 1 1 0;
-    padding-inline: 9px;
+    padding-inline: 6px;
   }
 
   .hero-facts strong {
-    font-size: 0.88rem;
+    font-size: 0.84rem;
   }
 
   .hero-facts span {
-    font-size: 0.56rem;
-    line-height: 1.3;
+    font-size: 0.52rem;
+    line-height: 1.25;
   }
 
   .hero-scroll {
@@ -2385,15 +2634,15 @@ h2 em {
 
   .hero-facts > div {
     flex: 1 1 0;
-    padding-inline: 7px;
+    padding-inline: 5px;
   }
 
   .hero-facts strong {
-    font-size: 0.82rem;
+    font-size: 0.78rem;
   }
 
   .hero-facts span {
-    font-size: 0.53rem;
+    font-size: 0.48rem;
   }
 
   .about-copy h2,
@@ -2491,9 +2740,9 @@ h2 em {
   z-index: -1;
   background: linear-gradient(
     105deg,
-    color-mix(in oklab, var(--foreground) 90%, transparent) 0%,
-    color-mix(in oklab, var(--foreground) 72%, transparent) 55%,
-    color-mix(in oklab, var(--foreground) 48%, transparent) 100%
+    color-mix(in oklab, var(--foreground) 93%, transparent) 0%,
+    color-mix(in oklab, var(--foreground) 84%, transparent) 55%,
+    color-mix(in oklab, var(--foreground) 66%, transparent) 100%
   );
 }
 
@@ -3029,13 +3278,35 @@ h2 em {
 }
 
 /* ==========================================================================
-   Contact Page — Office Details & Inquiry Form
+   Contact Page — Open, borderless Office Details & Inquiry Form
    ========================================================================== */
+.contact-open-section {
+  background: var(--background);
+}
+
 .contact-grid {
   display: grid;
   grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
   align-items: start;
-  gap: clamp(30px, 5vw, 56px);
+  gap: clamp(36px, 6vw, 76px);
+}
+
+.contact-info-open,
+.contact-form-open {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.contact-info-open h2,
+.contact-form-open h2 {
+  margin-bottom: 10px;
+  color: var(--vc-blue);
+  font-size: clamp(1.75rem, 2.9vw, 2.45rem);
+  font-weight: 800;
+  letter-spacing: 0.015em;
 }
 
 .contact-info-card {

@@ -81,9 +81,9 @@ function ContactPage() {
   return (
     <>
       <main id="top" className={revealReady ? "reveal-ready" : undefined}>
-        <SiteHeader activeRoute="contact" headerTone="light-hero" />
+        <SiteHeader activeRoute="contact" headerTone="dark-hero" />
 
-        <section className="page-cta-hero page-cta-hero-light" aria-labelledby="contact-hero-title">
+        <section className="page-cta-hero" aria-labelledby="contact-hero-title">
           <img
             className="page-cta-hero-bg page-cta-hero-bg-contact"
             src="/vaishnavi-contact-cta-bg.jpg"
@@ -91,10 +91,10 @@ function ContactPage() {
             aria-hidden="true"
             fetchPriority="high"
           />
-          <div className="page-cta-hero-shade page-cta-hero-shade-contact" aria-hidden="true" />
+          <div className="page-cta-hero-shade" aria-hidden="true" />
           <div className="site-container page-cta-hero-content">
             <nav
-              className="page-breadcrumb page-breadcrumb-dark hero-animate"
+              className="page-breadcrumb hero-animate"
               style={delayStyle(40)}
               aria-label="Breadcrumb"
             >
@@ -102,29 +102,29 @@ function ContactPage() {
               <span aria-hidden="true">/</span>
               <span aria-current="page">Contact Us</span>
             </nav>
-            <p className="eyebrow hero-animate" style={delayStyle(100)}>
+            <p className="eyebrow eyebrow-light hero-animate" style={delayStyle(100)}>
               <span /> Let&apos;s build together
             </p>
             <h1 id="contact-hero-title" className="hero-animate" style={delayStyle(180)}>
               Contact <em>Us</em>
             </h1>
-            <p className="page-cta-hero-copy page-cta-hero-copy-dark hero-animate" style={delayStyle(260)}>
+            <p className="page-cta-hero-copy hero-animate" style={delayStyle(260)}>
               Share your construction plans or questions with our team—we&apos;re ready to help bring your project to life.
             </p>
             <div className="page-cta-actions hero-animate" style={delayStyle(340)}>
               <a className="button button-primary" href="#contact-section">
                 Send a message <ArrowRight size={16} aria-hidden="true" />
               </a>
-              <a className="button career-outline-btn" href="tel:+919529928759">
-                Call now
+              <a className="button button-text-light" href="tel:+919529928759">
+                Call now <ArrowRight size={16} aria-hidden="true" />
               </a>
             </div>
           </div>
         </section>
 
-        <section className="career-section section-space" id="contact-section" aria-labelledby="contact-details-title">
+        <section className="contact-open-section section-space" id="contact-section" aria-labelledby="contact-details-title">
           <div className="site-container contact-grid">
-            <aside className="contact-info-card" data-reveal="fade-up">
+            <aside className="contact-info-open" data-reveal="fade-up">
               <p className="eyebrow"><span /> Reach our offices</p>
               <h2 id="contact-details-title">Vaishnavi <em>Construction</em></h2>
               <p className="career-form-subtitle">
@@ -180,7 +180,7 @@ function ContactPage() {
               </div>
             </aside>
 
-            <div className="career-form-card" data-reveal="fade-left" style={delayStyle(140)}>
+            <div className="contact-form-open" data-reveal="fade-left" style={delayStyle(140)}>
               <p className="eyebrow"><span /> Inquiry form</p>
               <h2>Send us a <em>message</em></h2>
               <p className="career-form-subtitle">
@@ -210,7 +210,7 @@ function ContactPage() {
                   </button>
                 </div>
               ) : (
-                <form className="career-form" onSubmit={handleSubmit}>
+                <form className="career-form career-form-borderless" onSubmit={handleSubmit}>
                   <div className="career-field">
                     <label htmlFor="contact-name">Name</label>
                     <input

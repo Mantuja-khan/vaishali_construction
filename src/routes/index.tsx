@@ -7,9 +7,11 @@ import {
   Layers3,
   Ruler,
   ShieldCheck,
+  Star,
+  UserRound,
 } from "lucide-react";
 
-import heroVideo from "../assets/15100633_3840_2160_30fps.webm";
+import heroVideo from "../assets/IMG_4038.MOV";
 import {
   AboutShowcaseSection,
   FloatingActions,
@@ -20,26 +22,13 @@ import {
   useScrollReveal,
 } from "../components/site-chrome";
 
-const projectTypes = [
-  {
-    title: "Commercial spaces",
-    category: "Built around your business",
-    image: "/vaishnavi-commercial.png",
-    alt: "Contemporary commercial building taking shape at a construction site",
-  },
-  {
-    title: "Industrial facilities",
-    category: "Made for everyday performance",
-    image: "/vaishnavi-industrial.png",
-    alt: "Industrial facility under construction with a strong steel structure",
-  },
-  {
-    title: "Residential projects",
-    category: "Designed for the way people live",
-    image: "/vaishnavi-residential.png",
-    alt: "Modern residential building framed by a welcoming landscaped setting",
-  },
-];
+const projectImages = Array.from({ length: 3 }, (_, idx) => {
+  const num = String(idx + 1).padStart(2, "0");
+  return {
+    src: `/vaishnavi-project-${num}.jpg`,
+    alt: `Vaishnavi Construction project showcase ${idx + 1}`,
+  };
+});
 
 const teamPhotos = [
   {
@@ -60,7 +49,7 @@ const teamPhotos = [
   },
 ];
 
-const marqueeItems = Array.from({ length: 10 }, (_, idx) => idx + 1);
+const marqueeItems: number[] = [];
 
 const PRELOADER_LINE_1 = "VAISHNAVI".split("");
 const PRELOADER_LINE_2 = "CONSTRUCTION".split("");
@@ -126,6 +115,33 @@ function TeamPhotoCard({
   return (
     <div className="team-card" data-reveal="fade-up" style={delayStyle(delayMs)}>
       <img src={src} alt={alt} loading="lazy" decoding="async" />
+    </div>
+  );
+}
+
+function FounderPortrait() {
+  const [failed, setFailed] = useState(false);
+
+  return (
+    <div className="founder-portrait-stage" data-reveal="fade-right">
+      <div className="founder-arch" aria-hidden="true" />
+      <div className="founder-frame-bracket" aria-hidden="true" />
+      <div className="founder-photo-wrap">
+        {failed ? (
+          <div className="founder-photo-fallback" role="img" aria-label="Founder & Managing Director portrait placeholder">
+            <UserRound size={96} strokeWidth={1.25} aria-hidden="true" />
+            <span>Add /vaishnavi-founder.jpg</span>
+          </div>
+        ) : (
+          <img
+            src="/vaishnavi-founder.jpg"
+            alt="Founder and Managing Director of Vaishnavi Construction"
+            loading="lazy"
+            decoding="async"
+            onError={() => setFailed(true)}
+          />
+        )}
+      </div>
     </div>
   );
 }
@@ -286,6 +302,7 @@ function Index() {
             <div className="hero-facts hero-animate" style={delayStyle(420)} aria-label="Company highlights">
               <div><strong>2015</strong><span>Established</span></div>
               <div><strong>₹50 Cr</strong><span>Annual turnover</span></div>
+              <div><strong>91%</strong><span>Repetitive customer</span></div>
               <div><strong>Bhiwadi</strong><span>Rajasthan, India</span></div>
             </div>
           </div>
@@ -372,6 +389,33 @@ function Index() {
           </div>
         </section>
 
+        <section className="founder-section section-space" id="founder" aria-labelledby="founder-title">
+          <div className="site-container founder-grid">
+            <FounderPortrait />
+            <div className="founder-copy" data-reveal="fade-left" style={delayStyle(140)}>
+              <h2 id="founder-title">Leadership</h2>
+              <div className="founder-rating" aria-label="5 out of 5 client trust rating">
+                <span className="founder-stars" aria-hidden="true">
+                  {Array.from({ length: 5 }, (_, i) => (
+                    <Star key={i} size={15} fill="currentColor" strokeWidth={0} />
+                  ))}
+                </span>
+                <span className="founder-rating-text">91% Repetitive Clients · Trusted by 190+ Industries</span>
+              </div>
+              <p className="founder-quote">
+                Vaishnavi Construction, established in 2015, is a fast-growing company providing turnkey, one-stop solutions to customers in constructing any kind of project. At Vaishnavi Construction, we understand the complex challenges that our customers face as they conceptualize, plan, and execute their building projects. We also know how important it is to get it right the first time. We are one of the fastest-growing construction firms with an annual turnover of ₹50 Cr, located at Bhiwadi, Haryana.
+              </p>
+              <p className="founder-quote founder-quote-secondary">
+                As an industry professional, our experienced and dedicated team of strong and efficient Architects, Structural Designers, Project Managers, and Execution Team provides clients with innovative and protective engineering solutions, adding value from start to finish.
+              </p>
+              <div className="founder-meta">
+                <strong>Uma Datt Mishra</strong>
+                <span>Founder &amp; Managing Director · Vaishnavi Construction</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
         <VisionMissionSection />
 
         <section className="safety-section section-space" id="safety" aria-labelledby="safety-title">
@@ -416,32 +460,27 @@ function Index() {
                 <p className="eyebrow"><span /> Projects · Our work</p>
                 <h2 id="projects-title">Vaishnavi <em>Construction Company</em></h2>
               </div>
-              <a className="button projects-view-more" href="#our-works">
+              <a className="button projects-view-more" href="/contact">
                 View More <ArrowRight size={16} aria-hidden="true" />
               </a>
             </div>
             <div className="project-grid">
-              {projectTypes.map((project, index) => (
-                <article
-                  className="project-card"
-                  key={project.title}
+              {projectImages.map((project, index) => (
+                <div
+                  className="project-image-card"
+                  key={project.src}
                   data-reveal="fade-up"
-                  style={delayStyle(index * 120)}
+                  style={delayStyle((index % 3) * 90)}
                 >
-                  <img src={project.image} alt={project.alt} loading="lazy" decoding="async" />
-                  <div className="project-card-shade" aria-hidden="true" />
-                  <span className="project-index">0{index + 1} / 03</span>
-                  <div className="project-card-copy">
-                    <p>{project.category}</p>
-                    <h3>{project.title}</h3>
-                  </div>
-                  <span className="project-arrow" aria-hidden="true"><ArrowUpRight size={19} /></span>
-                </article>
+                  <img
+                    src={project.src}
+                    alt={project.alt}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
               ))}
             </div>
-            <p className="project-note" data-reveal="fade-up" style={delayStyle(260)}>
-              Illustrative project categories. Share your brief to discuss a project tailored to your needs.
-            </p>
           </div>
         </section>
 
@@ -459,43 +498,6 @@ function Index() {
                   delayMs={index * 90}
                 />
               ))}
-            </div>
-          </div>
-        </section>
-
-        <section className="works-marquee-section" id="our-works" aria-labelledby="our-works-title">
-          <div className="site-container">
-            <div className="section-heading section-heading-centered works-marquee-heading" data-reveal="fade-up">
-              <p className="eyebrow"><span /> Execution in motion</p>
-              <h2 id="our-works-title">Our <em>Works</em></h2>
-            </div>
-          </div>
-          <div className="works-marquee-viewport" aria-label="Our works showcase gallery">
-            <div className="works-marquee-track">
-              <div className="works-marquee-group">
-                {marqueeItems.map((num) => (
-                  <div className="works-marquee-item" key={`a-${num}`}>
-                    <img
-                      src="/vaishnavi-work-sketch.jpg"
-                      alt={`Vaishnavi Construction work illustration ${num}`}
-                      loading="lazy"
-                      decoding="async"
-                    />
-                  </div>
-                ))}
-              </div>
-              <div className="works-marquee-group" aria-hidden="true">
-                {marqueeItems.map((num) => (
-                  <div className="works-marquee-item" key={`b-${num}`}>
-                    <img
-                      src="/vaishnavi-work-sketch.jpg"
-                      alt=""
-                      loading="lazy"
-                      decoding="async"
-                    />
-                  </div>
-                ))}
-              </div>
             </div>
           </div>
         </section>
