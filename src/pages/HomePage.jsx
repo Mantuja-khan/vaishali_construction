@@ -193,10 +193,54 @@ function BrandPreloader({ onDone }) {
 export default function HomePage() {
   const revealReady = useScrollReveal();
   const [showPreloader, setShowPreloader] = useState(true);
+  const heroVideoRef = useRef(null);
 
   useEffect(() => {
     document.title = "Vaishnavi Construction | Turnkey Construction in Bhiwadi";
   }, []);
+
+  // Begin buffering immediately behind the preloader so playback starts with zero delay
+  useEffect(() => {
+    const video = heroVideoRef.current;
+    if (!video) return;
+
+    video.muted = true;
+    video.defaultMuted = true;
+    if (video.networkState === HTMLMediaElement.NETWORK_EMPTY) {
+      video.load();
+    }
+
+    const startPlayback = () => {
+      const promise = video.play();
+      if (promise && typeof promise.catch === "function") {
+        promise.catch(() => {});
+      }
+    };
+
+    if (video.readyState >= 2) {
+      startPlayback();
+    } else {
+      video.addEventListener("canplay", startPlayback, { once: true });
+    }
+
+    return () => {
+      video.removeEventListener("canplay", startPlayback);
+    };
+  }, []);
+
+  // Guarantee playback triggers cleanly right when the preloader opens the website
+  useEffect(() => {
+    if (!showPreloader) {
+      const video = heroVideoRef.current;
+      if (video) {
+        video.muted = true;
+        const promise = video.play();
+        if (promise && typeof promise.catch === "function") {
+          promise.catch(() => {});
+        }
+      }
+    }
+  }, [showPreloader]);
 
   return (
     <>
@@ -209,6 +253,7 @@ export default function HomePage() {
 
         <section className="hero" id="home" aria-labelledby="hero-title">
           <video
+            ref={heroVideoRef}
             className="hero-video"
             autoPlay
             loop
