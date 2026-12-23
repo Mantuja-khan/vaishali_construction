@@ -11,6 +11,7 @@ import {
   Menu,
   Phone,
   Rocket,
+  Star,
   Target,
   X,
 } from "lucide-react";
@@ -65,20 +66,24 @@ export function useScrollReveal() {
 const quickLinks = [
   { label: "Home", href: "/" },
   { label: "About Us", href: "/about" },
-  { label: "Pre-Construction", href: "/#pre-construction" },
-  { label: "Construction", href: "/#construction" },
-  { label: "Our Projects", href: "/#projects" },
+  { label: "Pre-Construction", href: "/pre-construction" },
+  { label: "Construction", href: "/construction" },
+  { label: "Our Projects", href: "/projects" },
   { label: "Career", href: "/career" },
   { label: "Contact Us", href: "/contact" },
 ];
 
 function NavDropdown({
   label,
+  labelHref,
   items,
+  isActive = false,
   onNavigate,
 }: {
   label: string;
+  labelHref?: string;
   items: { label: string; href: string }[];
+  isActive?: boolean;
   onNavigate: () => void;
 }) {
   const [open, setOpen] = useState(false);
@@ -150,31 +155,74 @@ function NavDropdown({
         }
       }}
     >
-      <button
-        type="button"
-        className="nav-link nav-dropdown-trigger"
-        aria-expanded={open}
-        aria-haspopup="menu"
-        onClick={handleClick}
-      >
-        <span>{label}</span>
-        <ChevronDown size={14} aria-hidden="true" />
-      </button>
-      <div className="dropdown-panel" role="menu">
-        {items.map((item) => (
-          <a
-            key={item.href}
-            href={item.href}
-            role="menuitem"
+      {labelHref ? (
+        <div className="nav-dropdown-split">
+          <Link
+            to={labelHref}
+            className={`nav-link${isActive ? " is-current" : ""}`}
             onClick={() => {
               pinnedRef.current = false;
               setOpen(false);
               onNavigate();
             }}
           >
-            {item.label}
-          </a>
-        ))}
+            {label}
+          </Link>
+          <button
+            type="button"
+            className={`nav-dropdown-caret${isActive ? " is-current" : ""}`}
+            aria-label={`Toggle ${label} submenu`}
+            aria-expanded={open}
+            aria-haspopup="menu"
+            onClick={handleClick}
+          >
+            <ChevronDown size={14} aria-hidden="true" />
+          </button>
+        </div>
+      ) : (
+        <button
+          type="button"
+          className={`nav-link nav-dropdown-trigger${isActive ? " is-current" : ""}`}
+          aria-expanded={open}
+          aria-haspopup="menu"
+          onClick={handleClick}
+        >
+          <span>{label}</span>
+          <ChevronDown size={14} aria-hidden="true" />
+        </button>
+      )}
+      <div className="dropdown-panel" role="menu">
+        {items.map((item) => {
+          const isInternalRoute =
+            item.href.startsWith("/") && !item.href.includes("#");
+          return isInternalRoute ? (
+            <Link
+              key={item.href}
+              to={item.href}
+              role="menuitem"
+              onClick={() => {
+                pinnedRef.current = false;
+                setOpen(false);
+                onNavigate();
+              }}
+            >
+              {item.label}
+            </Link>
+          ) : (
+            <a
+              key={item.href}
+              href={item.href}
+              role="menuitem"
+              onClick={() => {
+                pinnedRef.current = false;
+                setOpen(false);
+                onNavigate();
+              }}
+            >
+              {item.label}
+            </a>
+          );
+        })}
       </div>
     </div>
   );
@@ -184,7 +232,16 @@ export function SiteHeader({
   activeRoute = "home",
   headerTone = "dark-hero",
 }: {
-  activeRoute?: "home" | "about" | "career" | "contact";
+  activeRoute?:
+    | "home"
+    | "about"
+    | "machinery"
+    | "director-message"
+    | "pre-construction"
+    | "construction"
+    | "projects"
+    | "career"
+    | "contact";
   headerTone?: "dark-hero" | "light-hero";
 }) {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -244,25 +301,38 @@ export function SiteHeader({
           >
             Home
           </Link>
-          <Link
-            className={`nav-link${activeRoute === "about" ? " is-current" : ""}`}
-            to="/about"
-            onClick={closeMenu}
-          >
-            About Us
-          </Link>
           <NavDropdown
-            label="Our Services"
+            label="About Us"
+            labelHref="/about"
+            isActive={
+              activeRoute === "about" ||
+              activeRoute === "machinery" ||
+              activeRoute === "director-message"
+            }
             items={[
-              { label: "Pre Construction", href: "/#pre-construction" },
-              { label: "Ongoing Projects", href: "/#projects" },
-              { label: "Completed Projects", href: "/#projects" },
+              { label: "Machinery", href: "/machinery" },
+              { label: "Director Message", href: "/director-message" },
             ]}
             onNavigate={closeMenu}
           />
-          <a className="nav-link" href="/#projects" onClick={closeMenu}>
+          <NavDropdown
+            label="Our Services"
+            isActive={activeRoute === "pre-construction" || activeRoute === "construction"}
+            items={[
+              { label: "Pre Construction", href: "/pre-construction" },
+              { label: "Construction", href: "/construction" },
+              { label: "Ongoing Projects", href: "/projects" },
+              { label: "Completed Projects", href: "/projects" },
+            ]}
+            onNavigate={closeMenu}
+          />
+          <Link
+            className={`nav-link${activeRoute === "projects" ? " is-current" : ""}`}
+            to="/projects"
+            onClick={closeMenu}
+          >
             Our Projects
-          </a>
+          </Link>
           <Link
             className={`nav-link${activeRoute === "career" ? " is-current" : ""}`}
             to="/career"
@@ -304,7 +374,7 @@ export function AboutShowcaseSection({ showReadMore = true }: { showReadMore?: b
               <span>Years of Expertise</span>
             </div>
             <div className="about-stat" data-reveal="fade-up" style={delayStyle(300)}>
-              <strong>190</strong>
+              <strong>190+</strong>
               <span>Trusted by Ind.</span>
             </div>
           </div>
@@ -387,6 +457,53 @@ export function VisionMissionSection() {
               </div>
             </div>
           </article>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function FounderPortrait() {
+  return (
+    <div className="founder-portrait-stage" data-reveal="fade-right">
+      <img
+        className="founder-portrait-img"
+        src="/vaishnavi-founder.png"
+        alt="Uma Datt Mishra, Founder and Managing Director of Vaishnavi Construction"
+        loading="lazy"
+        decoding="async"
+      />
+    </div>
+  );
+}
+
+export function LeadershipSection({ heading = "Leadership" }: { heading?: string }) {
+  return (
+    <section className="founder-section section-space" id="founder" aria-labelledby="founder-title">
+      <div className="site-container founder-grid">
+        <FounderPortrait />
+        <div className="founder-copy" data-reveal="fade-left" style={delayStyle(140)}>
+          <h2 id="founder-title">{heading}</h2>
+          <div className="founder-rating" aria-label="5 out of 5 client trust rating">
+            <span className="founder-stars" aria-hidden="true">
+              {Array.from({ length: 5 }, (_, i) => (
+                <Star key={i} size={15} fill="currentColor" strokeWidth={0} />
+              ))}
+            </span>
+            <span className="founder-rating-text">
+              91% Repetitive Clients · Trusted by 190+ Industries
+            </span>
+          </div>
+          <p className="founder-quote">
+            Vaishnavi Construction, established in 2015, is a fast-growing company providing turnkey, one-stop solutions to customers in constructing any kind of project. At Vaishnavi Construction, we understand the complex challenges that our customers face as they conceptualize, plan, and execute their building projects. We also know how important it is to get it right the first time. We are one of the fastest-growing construction firms with an annual turnover of ₹50 Cr, located at Bhiwadi, Haryana.
+          </p>
+          <p className="founder-quote founder-quote-secondary">
+            As an industry professional, our experienced and dedicated team of strong and efficient Architects, Structural Designers, Project Managers, and Execution Team provides clients with innovative and protective engineering solutions, adding value from start to finish.
+          </p>
+          <div className="founder-meta">
+            <strong>Uma Datt Mishra</strong>
+            <span>Founder &amp; Managing Director · Vaishnavi Construction</span>
+          </div>
         </div>
       </div>
     </section>

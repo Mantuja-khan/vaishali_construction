@@ -488,12 +488,43 @@
   cursor: pointer;
 }
 
-.nav-dropdown-trigger svg {
+.nav-dropdown-trigger svg,
+.nav-dropdown-caret svg {
   transition: transform 200ms ease;
 }
 
-.nav-dropdown.is-open .nav-dropdown-trigger svg {
+.nav-dropdown.is-open .nav-dropdown-trigger svg,
+.nav-dropdown.is-open .nav-dropdown-caret svg {
   transform: rotate(180deg);
+}
+
+.nav-dropdown-split {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.nav-dropdown-caret {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 2px;
+  border: 0;
+  background: transparent;
+  color: color-mix(in oklab, var(--primary-foreground) 94%, transparent);
+  cursor: pointer;
+  transition: color 200ms ease;
+}
+
+.site-header.is-scrolled .nav-dropdown-caret,
+.site-header.is-light-hero:not(.is-scrolled) .nav-dropdown-caret {
+  color: color-mix(in oklab, var(--vc-blue) 88%, var(--foreground));
+}
+
+.nav-dropdown-caret:hover,
+.nav-dropdown-caret.is-current,
+.nav-dropdown.is-open .nav-dropdown-caret {
+  color: var(--primary);
 }
 
 .dropdown-panel {
@@ -1177,78 +1208,19 @@ h2 em {
 
 .founder-portrait-stage {
   position: relative;
-  width: min(100%, 340px);
-  aspect-ratio: 4 / 4.25;
+  width: min(100%, 390px);
   margin-inline: auto;
   display: flex;
   align-items: flex-end;
   justify-content: center;
 }
 
-.founder-arch {
-  position: absolute;
-  bottom: 14px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 78%;
-  height: 76%;
-  border-radius: 999px 999px 0 0;
-  background: linear-gradient(180deg, var(--primary) 0%, oklch(0.57 0.19 32) 100%);
-  z-index: 0;
-}
-
-.founder-frame-bracket {
-  position: absolute;
-  right: 2%;
-  bottom: 0;
-  left: 2%;
-  height: 44%;
-  border-right: 14px solid #0b0b0b;
-  border-bottom: 14px solid #0b0b0b;
-  border-left: 14px solid #0b0b0b;
-  z-index: 2;
-  pointer-events: none;
-}
-
-.founder-photo-wrap {
-  position: relative;
-  z-index: 1;
-  width: 82%;
-  height: 92%;
-  margin-bottom: 14px;
-  overflow: hidden;
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-}
-
-.founder-photo-wrap img {
+.founder-portrait-img {
+  display: block;
   width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center top;
-  filter: grayscale(100%) contrast(1.08);
-}
-
-.founder-photo-fallback {
-  width: 100%;
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  background: linear-gradient(180deg, oklch(0.28 0.014 255 / 0.14) 0%, oklch(0.18 0.014 255 / 0.38) 100%);
-  color: oklch(0.22 0.014 255);
-  text-align: center;
-  padding: 18px;
-}
-
-.founder-photo-fallback span {
-  font-size: 0.7rem;
-  font-weight: 600;
-  letter-spacing: 0.03em;
-  opacity: 0.72;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 18px 28px color-mix(in oklab, var(--foreground) 16%, transparent));
 }
 
 .founder-copy {
@@ -2206,7 +2178,8 @@ h2 em {
   }
 
   .site-nav > .nav-link,
-  .nav-dropdown-trigger {
+  .nav-dropdown-trigger,
+  .nav-dropdown-split {
     display: flex;
     width: 100%;
     align-items: center;
@@ -2214,6 +2187,18 @@ h2 em {
     min-height: 48px;
     color: var(--vc-blue);
     border-bottom: 1px solid var(--border);
+  }
+
+  .nav-dropdown-split .nav-link {
+    flex: 1;
+    color: var(--vc-blue);
+    padding-block: 10px;
+  }
+
+  .nav-dropdown-split .nav-dropdown-caret {
+    min-width: 40px;
+    min-height: 40px;
+    color: var(--vc-blue);
   }
 
   .dropdown-panel {
@@ -3437,6 +3422,459 @@ h2 em {
 
   .career-visual {
     min-height: 300px;
+  }
+}
+
+/* ==========================================================================
+   Machinery Page — Intro & In-House Plant & Machineries Table
+   ========================================================================== */
+.machinery-intro {
+  background: var(--background);
+}
+
+.machinery-intro-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  align-items: start;
+  gap: clamp(30px, 6vw, 72px);
+}
+
+.machinery-intro-grid h2 {
+  margin-bottom: 0;
+  color: var(--vc-blue);
+  font-size: clamp(1.95rem, 3.3vw, 2.9rem);
+  font-weight: 800;
+}
+
+.machinery-intro-copy {
+  display: grid;
+  gap: 16px;
+}
+
+.machinery-intro-copy p {
+  margin: 0;
+  color: var(--muted-foreground);
+  font-size: 0.94rem;
+  line-height: 1.85;
+}
+
+.machinery-table-section {
+  background: var(--muted);
+}
+
+.machinery-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px 24px;
+  margin-bottom: 24px;
+}
+
+.machinery-toolbar-title {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.machinery-badge-icon {
+  display: grid;
+  flex: 0 0 auto;
+  width: 46px;
+  height: 46px;
+  place-items: center;
+  border-radius: 10px;
+  background: var(--vc-blue);
+  color: #ffffff;
+}
+
+.machinery-toolbar-title h2 {
+  margin: 0;
+  color: var(--vc-blue);
+  font-size: clamp(1.45rem, 2.4vw, 2rem);
+  font-weight: 800;
+}
+
+.machinery-toolbar-title p {
+  margin: 2px 0 0;
+  color: var(--muted-foreground);
+  font-size: 0.78rem;
+}
+
+.machinery-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: min(100%, 340px);
+  padding: 0 14px;
+  min-height: 44px;
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  background: var(--card);
+  color: var(--muted-foreground);
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.machinery-search:focus-within {
+  border-color: var(--vc-blue);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--vc-blue) 14%, transparent);
+}
+
+.machinery-search input {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  color: var(--foreground);
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  outline: none;
+}
+
+.machinery-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--card);
+  box-shadow: 0 14px 36px color-mix(in oklab, var(--foreground) 7%, transparent);
+}
+
+.machinery-table {
+  width: 100%;
+  min-width: 540px;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+}
+
+.machinery-table thead th {
+  padding: 15px 18px;
+  background: var(--vc-blue);
+  color: #ffffff;
+  font-family: var(--font-display);
+  font-size: 0.96rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  text-align: left;
+  border-bottom: 3px solid var(--primary);
+}
+
+.machinery-table tbody td {
+  padding: 13px 18px;
+  border-bottom: 1px solid var(--border);
+  color: var(--foreground);
+  line-height: 1.5;
+}
+
+.machinery-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.machinery-table tbody tr:nth-child(even) {
+  background: color-mix(in oklab, var(--muted) 60%, var(--card));
+}
+
+.machinery-table tbody tr:hover {
+  background: color-mix(in oklab, var(--vc-blue) 7%, var(--card));
+}
+
+.machinery-table .col-sno {
+  width: 84px;
+  text-align: center;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.machinery-table thead .col-sno {
+  color: #ffffff;
+}
+
+.machinery-table .col-qty {
+  width: 160px;
+  text-align: right;
+  font-weight: 600;
+  color: var(--vc-blue);
+  white-space: nowrap;
+}
+
+.machinery-table thead .col-qty {
+  color: #ffffff;
+}
+
+.machinery-row-highlight {
+  background: color-mix(in oklab, var(--accent) 75%, var(--card)) !important;
+}
+
+.machinery-row-highlight .col-name {
+  font-weight: 600;
+}
+
+.machinery-empty {
+  padding: 36px 20px !important;
+  text-align: center;
+  color: var(--muted-foreground) !important;
+}
+
+@media (max-width: 900px) {
+  .machinery-intro-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .machinery-search {
+    width: 100%;
+  }
+}
+
+/* ==========================================================================
+   Pre-Construction Page — Design, Planning & Scheduling, Land Survey
+   ========================================================================== */
+.precon-section {
+  background: var(--background);
+}
+
+.precon-list {
+  display: grid;
+  gap: clamp(46px, 7vw, 84px);
+}
+
+.precon-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(28px, 5.5vw, 68px);
+}
+
+.precon-row.is-reversed .precon-media {
+  order: 2;
+}
+
+.precon-media {
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+  aspect-ratio: 16 / 10;
+  background: var(--muted);
+  box-shadow: 0 18px 40px color-mix(in oklab, var(--foreground) 12%, transparent);
+}
+
+.precon-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 520ms ease;
+}
+
+.precon-row:hover .precon-media img {
+  transform: scale(1.045);
+}
+
+.precon-step-badge {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  display: grid;
+  min-width: 44px;
+  height: 36px;
+  padding-inline: 10px;
+  place-items: center;
+  border-radius: 6px;
+  background: var(--primary);
+  color: #ffffff;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+.precon-title-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.precon-icon {
+  display: grid;
+  flex: 0 0 auto;
+  width: 46px;
+  height: 46px;
+  place-items: center;
+  border-radius: 10px;
+  background: color-mix(in oklab, var(--vc-blue) 12%, transparent);
+  color: var(--vc-blue);
+}
+
+.precon-copy h2 {
+  margin: 0;
+  color: var(--vc-blue);
+  font-size: clamp(1.75rem, 2.9vw, 2.45rem);
+  font-weight: 800;
+}
+
+.precon-copy p {
+  margin: 0 0 18px;
+  color: var(--muted-foreground);
+  font-size: 0.94rem;
+  line-height: 1.8;
+}
+
+.precon-points {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.precon-points li {
+  position: relative;
+  padding-left: 20px;
+  color: var(--foreground);
+  font-size: 0.88rem;
+  font-weight: 500;
+}
+
+.precon-points li::before {
+  content: "";
+  position: absolute;
+  top: 9px;
+  left: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  background: var(--primary);
+}
+
+/* ==========================================================================
+   Construction Page — 6 Specialties Grid
+   ========================================================================== */
+.con-section {
+  background: var(--muted);
+}
+
+.con-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.con-card {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 360px;
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--foreground);
+  box-shadow: 0 14px 32px color-mix(in oklab, var(--foreground) 14%, transparent);
+  transition: transform 280ms ease, box-shadow 280ms ease;
+}
+
+.con-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 22px 42px color-mix(in oklab, var(--foreground) 22%, transparent);
+}
+
+.con-card-bg,
+.con-card-shade {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.con-card-bg {
+  z-index: -2;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 520ms ease;
+}
+
+.con-card-bg.is-highrise {
+  background: #e6eaee;
+  object-position: center 18%;
+}
+
+.con-card:hover .con-card-bg {
+  transform: scale(1.06);
+}
+
+.con-card-shade {
+  z-index: -1;
+  background: linear-gradient(
+    180deg,
+    rgba(12, 18, 28, 0.28) 0%,
+    rgba(12, 18, 28, 0.56) 46%,
+    rgba(8, 12, 20, 0.88) 100%
+  );
+  transition: opacity 280ms ease;
+}
+
+.con-card-number {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  z-index: 1;
+  padding: 4px 11px;
+  border-radius: 5px;
+  background: var(--primary);
+  color: #ffffff;
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+}
+
+.con-card-body {
+  position: relative;
+  z-index: 1;
+  padding: 26px 24px 24px;
+}
+
+.con-card-body h2 {
+  margin: 0 0 8px;
+  color: #ffffff;
+  font-size: clamp(1.45rem, 2vw, 1.75rem);
+  font-weight: 800;
+  letter-spacing: 0.015em;
+}
+
+.con-card-body p {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.86);
+  font-size: 0.85rem;
+  line-height: 1.65;
+}
+
+@media (max-width: 1024px) {
+  .con-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .precon-row {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .precon-row.is-reversed .precon-media {
+    order: 0;
+  }
+}
+
+@media (max-width: 650px) {
+  .con-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .precon-copy h2 {
+    font-size: clamp(1.45rem, 5.6vw, 1.85rem);
   }
 }
 

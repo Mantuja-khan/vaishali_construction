@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type CSSProperties } from "react";
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -7,14 +7,14 @@ import {
   Layers3,
   Ruler,
   ShieldCheck,
-  Star,
-  UserRound,
 } from "lucide-react";
 
-import heroVideo from "../assets/IMG_4038.MOV";
+import heroVideoWebm from "../assets/hero-bg.webm";
+import heroVideoMov from "../assets/IMG_4038.MOV";
 import {
   AboutShowcaseSection,
   FloatingActions,
+  LeadershipSection,
   SiteFooter,
   SiteHeader,
   VisionMissionSection,
@@ -115,33 +115,6 @@ function TeamPhotoCard({
   return (
     <div className="team-card" data-reveal="fade-up" style={delayStyle(delayMs)}>
       <img src={src} alt={alt} loading="lazy" decoding="async" />
-    </div>
-  );
-}
-
-function FounderPortrait() {
-  const [failed, setFailed] = useState(false);
-
-  return (
-    <div className="founder-portrait-stage" data-reveal="fade-right">
-      <div className="founder-arch" aria-hidden="true" />
-      <div className="founder-frame-bracket" aria-hidden="true" />
-      <div className="founder-photo-wrap">
-        {failed ? (
-          <div className="founder-photo-fallback" role="img" aria-label="Founder & Managing Director portrait placeholder">
-            <UserRound size={96} strokeWidth={1.25} aria-hidden="true" />
-            <span>Add /vaishnavi-founder.jpg</span>
-          </div>
-        ) : (
-          <img
-            src="/vaishnavi-founder.jpg"
-            alt="Founder and Managing Director of Vaishnavi Construction"
-            loading="lazy"
-            decoding="async"
-            onError={() => setFailed(true)}
-          />
-        )}
-      </div>
     </div>
   );
 }
@@ -272,14 +245,17 @@ function Index() {
         <section className="hero" id="home" aria-labelledby="hero-title">
           <video
             className="hero-video"
-            src={heroVideo}
             autoPlay
             loop
             muted
             playsInline
-            preload="metadata"
+            preload="auto"
+            poster="/vaishnavi-hero-poster.jpg"
             aria-hidden="true"
-          />
+          >
+            <source src={heroVideoWebm} type="video/webm" />
+            <source src={heroVideoMov} type="video/quicktime" />
+          </video>
           <div className="hero-shade" aria-hidden="true" />
           <div className="site-container hero-content">
             <p className="eyebrow eyebrow-light hero-animate" style={delayStyle(60)}>
@@ -346,9 +322,9 @@ function Index() {
                   <p className="service-description">
                     Start with a clearer path forward. We help bring the early planning and project requirements into focus before work begins.
                   </p>
-                  <a className="service-link" href="#contact" aria-label="Discuss pre-construction services">
+                  <Link className="service-link" to="/pre-construction" aria-label="Explore pre-construction services">
                     Start with a plan <ArrowUpRight size={17} aria-hidden="true" />
-                  </a>
+                  </Link>
                 </div>
               </article>
               <article
@@ -376,9 +352,9 @@ function Index() {
                   <p className="service-description">
                     A turnkey, one-stop approach to construction—coordinating the journey from the first steps on site through to completion.
                   </p>
-                  <a className="service-link" href="#contact" aria-label="Discuss construction services">
+                  <Link className="service-link" to="/construction" aria-label="Explore construction services">
                     Build with us <ArrowUpRight size={17} aria-hidden="true" />
-                  </a>
+                  </Link>
                 </div>
               </article>
             </div>
@@ -389,32 +365,7 @@ function Index() {
           </div>
         </section>
 
-        <section className="founder-section section-space" id="founder" aria-labelledby="founder-title">
-          <div className="site-container founder-grid">
-            <FounderPortrait />
-            <div className="founder-copy" data-reveal="fade-left" style={delayStyle(140)}>
-              <h2 id="founder-title">Leadership</h2>
-              <div className="founder-rating" aria-label="5 out of 5 client trust rating">
-                <span className="founder-stars" aria-hidden="true">
-                  {Array.from({ length: 5 }, (_, i) => (
-                    <Star key={i} size={15} fill="currentColor" strokeWidth={0} />
-                  ))}
-                </span>
-                <span className="founder-rating-text">91% Repetitive Clients · Trusted by 190+ Industries</span>
-              </div>
-              <p className="founder-quote">
-                Vaishnavi Construction, established in 2015, is a fast-growing company providing turnkey, one-stop solutions to customers in constructing any kind of project. At Vaishnavi Construction, we understand the complex challenges that our customers face as they conceptualize, plan, and execute their building projects. We also know how important it is to get it right the first time. We are one of the fastest-growing construction firms with an annual turnover of ₹50 Cr, located at Bhiwadi, Haryana.
-              </p>
-              <p className="founder-quote founder-quote-secondary">
-                As an industry professional, our experienced and dedicated team of strong and efficient Architects, Structural Designers, Project Managers, and Execution Team provides clients with innovative and protective engineering solutions, adding value from start to finish.
-              </p>
-              <div className="founder-meta">
-                <strong>Uma Datt Mishra</strong>
-                <span>Founder &amp; Managing Director · Vaishnavi Construction</span>
-              </div>
-            </div>
-          </div>
-        </section>
+        <LeadershipSection heading="Leadership" />
 
         <VisionMissionSection />
 
@@ -434,13 +385,6 @@ function Index() {
               <h2 id="safety-title">
                 Safety is a value that is <em>fundamental to our culture.</em>
               </h2>
-              <div className="safety-badge">
-                <ShieldCheck size={22} aria-hidden="true" />
-                <span>
-                  <strong>Stop-work authority</strong>
-                  <small>If it&apos;s not safe, don&apos;t do it.</small>
-                </span>
-              </div>
             </div>
             <div className="safety-copy" data-reveal="fade-up" style={delayStyle(160)}>
               <p>
@@ -460,9 +404,9 @@ function Index() {
                 <p className="eyebrow"><span /> Projects · Our work</p>
                 <h2 id="projects-title">Vaishnavi <em>Construction Company</em></h2>
               </div>
-              <a className="button projects-view-more" href="/contact">
+              <Link className="button projects-view-more" to="/projects">
                 View More <ArrowRight size={16} aria-hidden="true" />
-              </a>
+              </Link>
             </div>
             <div className="project-grid">
               {projectImages.map((project, index) => (

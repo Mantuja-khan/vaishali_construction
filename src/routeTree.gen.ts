@@ -12,7 +12,12 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as CareerRouteImport } from './routes/career'
+import { Route as ConstructionRouteImport } from './routes/construction'
 import { Route as ContactRouteImport } from './routes/contact'
+import { Route as DirectorMessageRouteImport } from './routes/director-message'
+import { Route as MachineryRouteImport } from './routes/machinery'
+import { Route as PreConstructionRouteImport } from './routes/pre-construction'
+import { Route as ProjectsRouteImport } from './routes/projects'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -29,9 +34,34 @@ const CareerRoute = CareerRouteImport.update({
   path: '/career',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ConstructionRoute = ConstructionRouteImport.update({
+  id: '/construction',
+  path: '/construction',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ContactRoute = ContactRouteImport.update({
   id: '/contact',
   path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DirectorMessageRoute = DirectorMessageRouteImport.update({
+  id: '/director-message',
+  path: '/director-message',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MachineryRoute = MachineryRouteImport.update({
+  id: '/machinery',
+  path: '/machinery',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PreConstructionRoute = PreConstructionRouteImport.update({
+  id: '/pre-construction',
+  path: '/pre-construction',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProjectsRoute = ProjectsRouteImport.update({
+  id: '/projects',
+  path: '/projects',
   getParentRoute: () => rootRouteImport,
 } as any)
 
@@ -39,34 +69,82 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/career': typeof CareerRoute
+  '/construction': typeof ConstructionRoute
   '/contact': typeof ContactRoute
+  '/director-message': typeof DirectorMessageRoute
+  '/machinery': typeof MachineryRoute
+  '/pre-construction': typeof PreConstructionRoute
+  '/projects': typeof ProjectsRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/career': typeof CareerRoute
+  '/construction': typeof ConstructionRoute
   '/contact': typeof ContactRoute
+  '/director-message': typeof DirectorMessageRoute
+  '/machinery': typeof MachineryRoute
+  '/pre-construction': typeof PreConstructionRoute
+  '/projects': typeof ProjectsRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/career': typeof CareerRoute
+  '/construction': typeof ConstructionRoute
   '/contact': typeof ContactRoute
+  '/director-message': typeof DirectorMessageRoute
+  '/machinery': typeof MachineryRoute
+  '/pre-construction': typeof PreConstructionRoute
+  '/projects': typeof ProjectsRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/about' | '/career' | '/contact'
+  fullPaths:
+    | '/'
+    | '/about'
+    | '/career'
+    | '/construction'
+    | '/contact'
+    | '/director-message'
+    | '/machinery'
+    | '/pre-construction'
+    | '/projects'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/about' | '/career' | '/contact'
-  id: '__root__' | '/' | '/about' | '/career' | '/contact'
+  to:
+    | '/'
+    | '/about'
+    | '/career'
+    | '/construction'
+    | '/contact'
+    | '/director-message'
+    | '/machinery'
+    | '/pre-construction'
+    | '/projects'
+  id:
+    | '__root__'
+    | '/'
+    | '/about'
+    | '/career'
+    | '/construction'
+    | '/contact'
+    | '/director-message'
+    | '/machinery'
+    | '/pre-construction'
+    | '/projects'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
   CareerRoute: typeof CareerRoute
+  ConstructionRoute: typeof ConstructionRoute
   ContactRoute: typeof ContactRoute
+  DirectorMessageRoute: typeof DirectorMessageRoute
+  MachineryRoute: typeof MachineryRoute
+  PreConstructionRoute: typeof PreConstructionRoute
+  ProjectsRoute: typeof ProjectsRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -92,11 +170,46 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CareerRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/construction': {
+      id: '/construction'
+      path: '/construction'
+      fullPath: '/construction'
+      preLoaderRoute: typeof ConstructionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/contact': {
       id: '/contact'
       path: '/contact'
       fullPath: '/contact'
       preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/director-message': {
+      id: '/director-message'
+      path: '/director-message'
+      fullPath: '/director-message'
+      preLoaderRoute: typeof DirectorMessageRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/machinery': {
+      id: '/machinery'
+      path: '/machinery'
+      fullPath: '/machinery'
+      preLoaderRoute: typeof MachineryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pre-construction': {
+      id: '/pre-construction'
+      path: '/pre-construction'
+      fullPath: '/pre-construction'
+      preLoaderRoute: typeof PreConstructionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/projects': {
+      id: '/projects'
+      path: '/projects'
+      fullPath: '/projects'
+      preLoaderRoute: typeof ProjectsRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -106,7 +219,12 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
   CareerRoute: CareerRoute,
+  ConstructionRoute: ConstructionRoute,
   ContactRoute: ContactRoute,
+  DirectorMessageRoute: DirectorMessageRoute,
+  MachineryRoute: MachineryRoute,
+  PreConstructionRoute: PreConstructionRoute,
+  ProjectsRoute: ProjectsRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
