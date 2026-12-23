@@ -1,4 +1,5 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { useEffect } from "react";
+import { Link } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
 
 import {
@@ -7,7 +8,7 @@ import {
   SiteHeader,
   delayStyle,
   useScrollReveal,
-} from "../components/site-chrome";
+} from "../components/SiteChrome";
 
 const allProjectImages = Array.from({ length: 16 }, (_, idx) => {
   const num = String(idx + 1).padStart(2, "0");
@@ -17,30 +18,12 @@ const allProjectImages = Array.from({ length: 16 }, (_, idx) => {
   };
 });
 
-export const Route = createFileRoute("/projects")({
-  head: () => ({
-    meta: [
-      { title: "Our Projects | Vaishnavi Construction" },
-      {
-        name: "description",
-        content:
-          "Browse all completed and ongoing commercial, industrial, and residential construction projects delivered by Vaishnavi Construction.",
-      },
-      { property: "og:title", content: "Our Projects | Vaishnavi Construction" },
-      {
-        property: "og:description",
-        content:
-          "Portfolio showcase of industrial plants, warehouses, and civil infrastructure built across Rajasthan, Haryana, Gujarat, and Uttar Pradesh.",
-      },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
-  component: ProjectsPage,
-});
-
-function ProjectsPage() {
+export default function ProjectsPage() {
   const revealReady = useScrollReveal();
+
+  useEffect(() => {
+    document.title = "Our Projects | Vaishnavi Construction";
+  }, []);
 
   return (
     <>
@@ -92,12 +75,7 @@ function ProjectsPage() {
                   data-reveal="fade-up"
                   style={delayStyle((index % 3) * 80)}
                 >
-                  <img
-                    src={project.src}
-                    alt={project.alt}
-                    loading="lazy"
-                    decoding="async"
-                  />
+                  <img src={project.src} alt={project.alt} loading="lazy" decoding="async" />
                 </div>
               ))}
             </div>

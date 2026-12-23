@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState, type CSSProperties } from "react";
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { useEffect, useRef, useState } from "react";
+import { Link } from "react-router-dom";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -20,7 +20,7 @@ import {
   VisionMissionSection,
   delayStyle,
   useScrollReveal,
-} from "../components/site-chrome";
+} from "../components/SiteChrome";
 
 const projectImages = Array.from({ length: 3 }, (_, idx) => {
   const num = String(idx + 1).padStart(2, "0");
@@ -49,12 +49,10 @@ const teamPhotos = [
   },
 ];
 
-const marqueeItems: number[] = [];
-
 const PRELOADER_LINE_1 = "VAISHNAVI".split("");
 const PRELOADER_LINE_2 = "CONSTRUCTION".split("");
 
-const scatterCoords: Array<[number, number, number]> = [
+const scatterCoords = [
   [-38, -28, -24],
   [30, -34, 18],
   [-44, 12, -19],
@@ -78,40 +76,7 @@ const scatterCoords: Array<[number, number, number]> = [
   [-14, -38, -23],
 ];
 
-export const Route = createFileRoute("/")({
-  head: () => ({
-    meta: [
-      { title: "Vaishnavi Construction | Turnkey Construction in Bhiwadi" },
-      {
-        name: "description",
-        content:
-          "Vaishnavi Construction delivers one-stop turnkey construction solutions for projects of every kind in Bhiwadi, Rajasthan.",
-      },
-      {
-        property: "og:title",
-        content: "Vaishnavi Construction | Building with confidence",
-      },
-      {
-        property: "og:description",
-        content:
-          "Turnkey construction solutions, from the first plan to the finished build. Based in Bhiwadi, Rajasthan.",
-      },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
-  component: Index,
-});
-
-function TeamPhotoCard({
-  src,
-  alt,
-  delayMs,
-}: {
-  src: string;
-  alt: string;
-  delayMs: number;
-}) {
+function TeamPhotoCard({ src, alt, delayMs }) {
   return (
     <div className="team-card" data-reveal="fade-up" style={delayStyle(delayMs)}>
       <img src={src} alt={alt} loading="lazy" decoding="async" />
@@ -119,9 +84,9 @@ function TeamPhotoCard({
   );
 }
 
-function BrandPreloader({ onDone }: { onDone: () => void }) {
-  const [phase, setPhase] = useState<"scatter" | "assemble" | "dock" | "done">("scatter");
-  const markRef = useRef<HTMLImageElement | null>(null);
+function BrandPreloader({ onDone }) {
+  const [phase, setPhase] = useState("scatter");
+  const markRef = useRef(null);
   const onDoneRef = useRef(onDone);
   onDoneRef.current = onDone;
 
@@ -138,7 +103,7 @@ function BrandPreloader({ onDone }: { onDone: () => void }) {
 
     const dockTimer = window.setTimeout(() => {
       const markEl = markRef.current;
-      const targetEl = document.querySelector<HTMLElement>(".site-header .brand-logo");
+      const targetEl = document.querySelector(".site-header .brand-logo");
       if (markEl) {
         if (targetEl) {
           const m = markEl.getBoundingClientRect();
@@ -174,14 +139,14 @@ function BrandPreloader({ onDone }: { onDone: () => void }) {
     };
   }, []);
 
-  const getScatterStyle = (index: number): CSSProperties => {
-    const [dx, dy, rot] = scatterCoords[index % scatterCoords.length] ?? [0, -30, 0];
+  const getScatterStyle = (index) => {
+    const [dx, dy, rot] = scatterCoords[index % scatterCoords.length] || [0, -30, 0];
     return {
       "--sx": `${dx}vw`,
       "--sy": `${dy}vh`,
       "--sr": `${rot}deg`,
       "--ld": `${(index % 7) * 55}ms`,
-    } as CSSProperties;
+    };
   };
 
   if (phase === "done") return null;
@@ -203,11 +168,7 @@ function BrandPreloader({ onDone }: { onDone: () => void }) {
         <div className="preloader-wordmark" aria-hidden="true">
           <div className="preloader-word">
             {PRELOADER_LINE_1.map((ch, idx) => (
-              <span
-                key={`v-${idx}`}
-                className="preloader-char"
-                style={getScatterStyle(idx)}
-              >
+              <span key={`v-${idx}`} className="preloader-char" style={getScatterStyle(idx)}>
                 {ch}
               </span>
             ))}
@@ -229,9 +190,13 @@ function BrandPreloader({ onDone }: { onDone: () => void }) {
   );
 }
 
-function Index() {
+export default function HomePage() {
   const revealReady = useScrollReveal();
   const [showPreloader, setShowPreloader] = useState(true);
+
+  useEffect(() => {
+    document.title = "Vaishnavi Construction | Turnkey Construction in Bhiwadi";
+  }, []);
 
   return (
     <>
@@ -268,9 +233,9 @@ function Index() {
               One-stop turnkey construction solutions for projects of every kind—planned with care and built to get it right the first time.
             </p>
             <div className="hero-actions hero-animate" style={delayStyle(320)}>
-              <a className="button button-primary" href="#contact">
+              <Link className="button button-primary" to="/contact">
                 Discuss your project <ArrowUpRight size={17} aria-hidden="true" />
-              </a>
+              </Link>
               <a className="button button-text-light" href="#about">
                 Discover Vaishnavi <ArrowRight size={16} aria-hidden="true" />
               </a>
@@ -385,6 +350,13 @@ function Index() {
               <h2 id="safety-title">
                 Safety is a value that is <em>fundamental to our culture.</em>
               </h2>
+              <div className="safety-badge">
+                <ShieldCheck size={22} aria-hidden="true" />
+                <span>
+                  <strong>Stop-work authority</strong>
+                  <small>If it&apos;s not safe, don&apos;t do it.</small>
+                </span>
+              </div>
             </div>
             <div className="safety-copy" data-reveal="fade-up" style={delayStyle(160)}>
               <p>

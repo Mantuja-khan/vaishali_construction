@@ -1,5 +1,5 @@
-import { useRef, useState, type FormEvent } from "react";
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { useEffect, useRef, useState } from "react";
+import { Link } from "react-router-dom";
 import {
   ArrowRight,
   CheckCircle2,
@@ -15,51 +15,31 @@ import {
   SiteHeader,
   delayStyle,
   useScrollReveal,
-} from "../components/site-chrome";
+} from "../components/SiteChrome";
 
-export const Route = createFileRoute("/career")({
-  head: () => ({
-    meta: [
-      { title: "Careers | Vaishnavi Construction" },
-      {
-        name: "description",
-        content:
-          "Build your career with Vaishnavi Construction in Bhiwadi, Rajasthan. Apply online with your resume for engineering, site supervision, and project management roles.",
-      },
-      { property: "og:title", content: "Careers | Vaishnavi Construction" },
-      {
-        property: "og:description",
-        content:
-          "Join our growing civil construction team in Bhiwadi, Rajasthan. Submit your application and resume online.",
-      },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
-  component: CareerPage,
-});
-
-function formatFileSize(bytes: number) {
+function formatFileSize(bytes) {
   if (bytes < 1024) return `${bytes} B`;
   if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
   return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
 }
 
-function CareerPage() {
+export default function CareerPage() {
   const revealReady = useScrollReveal();
-  const fileInputRef = useRef<HTMLInputElement | null>(null);
+  const fileInputRef = useRef(null);
 
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
-  const [resume, setResume] = useState<File | null>(null);
-  const [status, setStatus] = useState<"idle" | "submitting" | "success">("idle");
-  const [submittedInfo, setSubmittedInfo] = useState<{ name: string; fileName: string } | null>(
-    null,
-  );
+  const [resume, setResume] = useState(null);
+  const [status, setStatus] = useState("idle");
+  const [submittedInfo, setSubmittedInfo] = useState(null);
 
-  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+  useEffect(() => {
+    document.title = "Careers | Vaishnavi Construction";
+  }, []);
+
+  const handleSubmit = (e) => {
     e.preventDefault();
     if (status === "submitting") return;
 

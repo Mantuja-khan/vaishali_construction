@@ -1,5 +1,5 @@
-import { useState, type FormEvent } from "react";
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import {
   ArrowRight,
   Building2,
@@ -17,31 +17,9 @@ import {
   SiteHeader,
   delayStyle,
   useScrollReveal,
-} from "../components/site-chrome";
+} from "../components/SiteChrome";
 
-export const Route = createFileRoute("/contact")({
-  head: () => ({
-    meta: [
-      { title: "Contact Us | Vaishnavi Construction" },
-      {
-        name: "description",
-        content:
-          "Contact Vaishnavi Construction in Bhiwadi, Rajasthan. Reach our Registered Office, Corporate Office, phone numbers, email, or submit an inquiry online.",
-      },
-      { property: "og:title", content: "Contact Us | Vaishnavi Construction" },
-      {
-        property: "og:description",
-        content:
-          "Get in touch with Vaishnavi Construction for commercial, industrial, and residential turnkey construction projects.",
-      },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
-  component: ContactPage,
-});
-
-function ContactPage() {
+export default function ContactPage() {
   const revealReady = useScrollReveal();
 
   const [name, setName] = useState("");
@@ -49,12 +27,14 @@ function ContactPage() {
   const [email, setEmail] = useState("");
   const [subject, setSubject] = useState("");
   const [message, setMessage] = useState("");
-  const [status, setStatus] = useState<"idle" | "submitting" | "success">("idle");
-  const [submittedInfo, setSubmittedInfo] = useState<{ name: string; subject: string } | null>(
-    null,
-  );
+  const [status, setStatus] = useState("idle");
+  const [submittedInfo, setSubmittedInfo] = useState(null);
 
-  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+  useEffect(() => {
+    document.title = "Contact Us | Vaishnavi Construction";
+  }, []);
+
+  const handleSubmit = (e) => {
     e.preventDefault();
     if (status === "submitting") return;
 
@@ -93,11 +73,7 @@ function ContactPage() {
           />
           <div className="page-cta-hero-shade" aria-hidden="true" />
           <div className="site-container page-cta-hero-content">
-            <nav
-              className="page-breadcrumb hero-animate"
-              style={delayStyle(40)}
-              aria-label="Breadcrumb"
-            >
+            <nav className="page-breadcrumb hero-animate" style={delayStyle(40)} aria-label="Breadcrumb">
               <Link to="/">Home</Link>
               <span aria-hidden="true">/</span>
               <span aria-current="page">Contact Us</span>

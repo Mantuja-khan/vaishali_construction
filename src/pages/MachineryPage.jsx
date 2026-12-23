@@ -1,5 +1,5 @@
-import { useMemo, useState } from "react";
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { useEffect, useMemo, useState } from "react";
+import { Link } from "react-router-dom";
 import { ArrowUpRight, Search, Wrench } from "lucide-react";
 
 import {
@@ -8,15 +8,9 @@ import {
   SiteHeader,
   delayStyle,
   useScrollReveal,
-} from "../components/site-chrome";
+} from "../components/SiteChrome";
 
-type EquipmentRow = {
-  sno: string;
-  name: string;
-  qty: string;
-};
-
-const machineryList: EquipmentRow[] = [
+const machineryList = [
   { sno: "1", name: "Automatic concrete mixer batching plant (22 cum/hrs.)", qty: "01 Nos" },
   { sno: "2", name: "Mini Automatic concrete mixer batching plant (15 cum/hrs.)", qty: "01 Nos" },
   { sno: "3", name: "Concrete Pump", qty: "02 Nos" },
@@ -62,31 +56,13 @@ const machineryList: EquipmentRow[] = [
   { sno: "42", name: "Generator", qty: "06 Nos" },
 ];
 
-export const Route = createFileRoute("/machinery")({
-  head: () => ({
-    meta: [
-      { title: "Machinery | Vaishnavi Construction" },
-      {
-        name: "description",
-        content:
-          "Explore Vaishnavi Construction's in-house plant, modern machinery, batching plants, pumps, surveying equipment, and safety accessories.",
-      },
-      { property: "og:title", content: "In-House Plant & Machineries | Vaishnavi Construction" },
-      {
-        property: "og:description",
-        content:
-          "Modern construction equipment and quality tools backing our turnkey civil and industrial projects.",
-      },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
-  component: MachineryPage,
-});
-
-function MachineryPage() {
+export default function MachineryPage() {
   const revealReady = useScrollReveal();
   const [query, setQuery] = useState("");
+
+  useEffect(() => {
+    document.title = "Machinery | Vaishnavi Construction";
+  }, []);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();

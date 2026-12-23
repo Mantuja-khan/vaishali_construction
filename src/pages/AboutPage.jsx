@@ -1,4 +1,5 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { useEffect } from "react";
+import { Link } from "react-router-dom";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 
 import {
@@ -9,32 +10,14 @@ import {
   VisionMissionSection,
   delayStyle,
   useScrollReveal,
-} from "../components/site-chrome";
+} from "../components/SiteChrome";
 
-export const Route = createFileRoute("/about")({
-  head: () => ({
-    meta: [
-      { title: "About Us | Vaishnavi Construction" },
-      {
-        name: "description",
-        content:
-          "Learn about Vaishnavi Construction, our turnkey capabilities since 2015, commitment to quality, vision, and mission in Bhiwadi, Rajasthan.",
-      },
-      { property: "og:title", content: "About Us | Vaishnavi Construction" },
-      {
-        property: "og:description",
-        content:
-          "Fast-growing turnkey construction company based in Bhiwadi, Rajasthan. Discover our commitment, vision, and mission.",
-      },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
-  component: AboutPage,
-});
-
-function AboutPage() {
+export default function AboutPage() {
   const revealReady = useScrollReveal();
+
+  useEffect(() => {
+    document.title = "About Us | Vaishnavi Construction";
+  }, []);
 
   return (
     <>
@@ -66,9 +49,9 @@ function AboutPage() {
               From early planning to final handover, Vaishnavi Construction delivers turnkey civil, commercial, industrial, and residential projects across Rajasthan.
             </p>
             <div className="page-cta-actions hero-animate" style={delayStyle(340)}>
-              <a className="button button-primary" href="#contact">
+              <Link className="button button-primary" to="/contact">
                 Discuss your project <ArrowUpRight size={16} aria-hidden="true" />
-              </a>
+              </Link>
               <Link className="button button-text-light" to="/career">
                 Join our team <ArrowRight size={16} aria-hidden="true" />
               </Link>

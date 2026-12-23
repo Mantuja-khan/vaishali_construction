@@ -298,7 +298,7 @@
   gap: clamp(2px, 0.45vw, 6px);
   font-family: var(--font-display);
   font-size: clamp(1.45rem, 4.2vw, 3.1rem);
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1.08;
   letter-spacing: 0.14em;
   color: var(--vc-blue);
@@ -535,7 +535,7 @@
   min-width: 215px;
   padding: 8px;
   border: 1px solid color-mix(in oklab, var(--vc-blue) 16%, var(--border));
-  border-radius: 10px;
+  border-radius: 0;
   background: var(--popover);
   box-shadow: 0 18px 40px color-mix(in oklab, var(--foreground) 16%, transparent);
   opacity: 0;
@@ -563,7 +563,7 @@
 
 .dropdown-panel a {
   padding: 10px 13px;
-  border-radius: 7px;
+  border-radius: 0;
   color: var(--popover-foreground);
   font-size: 0.75rem;
   font-weight: 600;
@@ -724,7 +724,7 @@ h1,
 h2,
 h3 {
   font-family: var(--font-display);
-  font-weight: 800;
+  font-weight: 600;
   line-height: 1.08;
   letter-spacing: 0.01em;
 }
@@ -733,7 +733,7 @@ h3 {
   max-width: 820px;
   margin-bottom: 20px;
   font-size: clamp(2.85rem, 5.4vw, 4.9rem);
-  font-weight: 800;
+  font-weight: 600;
   letter-spacing: 0.01em;
 }
 
@@ -845,7 +845,7 @@ h2 em {
   margin-bottom: 18px;
   color: var(--vc-blue);
   font-size: clamp(2.05rem, 3.6vw, 3.2rem);
-  font-weight: 800;
+  font-weight: 600;
   letter-spacing: 0.015em;
 }
 
@@ -1231,7 +1231,7 @@ h2 em {
   margin: 0 0 8px;
   color: #141414;
   font-size: clamp(2.1rem, 3.6vw, 3.1rem);
-  font-weight: 800;
+  font-weight: 600;
   letter-spacing: 0.01em;
 }
 
@@ -1283,7 +1283,7 @@ h2 em {
 .founder-meta strong {
   font-family: var(--font-display);
   font-size: 1.05rem;
-  font-weight: 800;
+  font-weight: 600;
   letter-spacing: 0.03em;
   color: var(--vc-blue);
 }
@@ -1313,7 +1313,7 @@ h2 em {
 .commitment-card h2 {
   margin-bottom: 16px;
   font-size: clamp(2rem, 3.6vw, 3.2rem);
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: -0.055em;
 }
 
@@ -1438,7 +1438,7 @@ h2 em {
   margin: 0 0 10px;
   font-family: var(--font-display);
   font-size: clamp(1.55rem, 2.5vw, 2.05rem);
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: -0.03em;
   color: var(--primary-foreground);
 }
@@ -1590,7 +1590,7 @@ h2 em {
 
 .project-image-card {
   overflow: hidden;
-  border-radius: 10px;
+  border-radius: 0;
   border: 1px solid var(--border);
   background: #ffffff;
   box-shadow: 0 10px 26px color-mix(in oklab, var(--foreground) 7%, transparent);
@@ -1706,7 +1706,7 @@ h2 em {
   position: relative;
   overflow: hidden;
   aspect-ratio: 16 / 10;
-  border-radius: 6px;
+  border-radius: 0;
   background: var(--foreground);
   box-shadow: 0 10px 26px color-mix(in oklab, var(--foreground) 10%, transparent);
   transition: transform 260ms ease, box-shadow 260ms ease;
@@ -1783,7 +1783,7 @@ h2 em {
   aspect-ratio: 3 / 2;
   overflow: hidden;
   border: 1px solid var(--border);
-  border-radius: 8px;
+  border-radius: 0;
   background: var(--card);
   box-shadow: 0 10px 24px color-mix(in oklab, var(--foreground) 7%, transparent);
 }
@@ -1892,7 +1892,7 @@ h2 em {
   margin: 0 0 20px;
   font-family: var(--font-display);
   font-size: 0.88rem;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: #ffffff;
@@ -1934,7 +1934,7 @@ h2 em {
   margin: 0 0 16px;
   font-family: var(--font-display);
   font-size: 0.88rem;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.06em;
   color: #ffffff;
 }
@@ -2786,7 +2786,7 @@ h2 em {
   max-width: 720px;
   margin-bottom: 10px;
   font-size: clamp(1.95rem, 3.6vw, 3rem);
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.015em;
 }
 
@@ -2897,7 +2897,7 @@ h2 em {
   margin-bottom: 10px;
   color: var(--vc-blue);
   font-size: clamp(1.75rem, 3vw, 2.55rem);
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.02em;
 }
 
@@ -2972,7 +2972,7 @@ h2 em {
   margin-bottom: 10px;
   color: var(--vc-blue);
   font-size: clamp(1.65rem, 2.7vw, 2.35rem);
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.02em;
 }
 
@@ -3242,7 +3242,7 @@ h2 em {
 .career-visual {
   position: relative;
   overflow: hidden;
-  border-radius: 14px;
+  border-radius: 0;
   border: 1px solid var(--border);
   background: #ffffff;
   box-shadow: 0 18px 44px color-mix(in oklab, var(--foreground) 10%, transparent);
@@ -3290,7 +3290,7 @@ h2 em {
   margin-bottom: 10px;
   color: var(--vc-blue);
   font-size: clamp(1.75rem, 2.9vw, 2.45rem);
-  font-weight: 800;
+  font-weight: 600;
   letter-spacing: 0.015em;
 }
 
@@ -3306,7 +3306,7 @@ h2 em {
   margin-bottom: 10px;
   color: var(--vc-blue);
   font-size: clamp(1.55rem, 2.5vw, 2.2rem);
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.02em;
 }
 
@@ -3345,7 +3345,7 @@ h2 em {
   margin-bottom: 4px;
   font-family: var(--font-display);
   font-size: 0.86rem;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.04em;
   color: var(--vc-blue);
 }
@@ -3443,7 +3443,7 @@ h2 em {
   margin-bottom: 0;
   color: var(--vc-blue);
   font-size: clamp(1.95rem, 3.3vw, 2.9rem);
-  font-weight: 800;
+  font-weight: 600;
 }
 
 .machinery-intro-copy {
@@ -3492,7 +3492,7 @@ h2 em {
   margin: 0;
   color: var(--vc-blue);
   font-size: clamp(1.45rem, 2.4vw, 2rem);
-  font-weight: 800;
+  font-weight: 600;
 }
 
 .machinery-toolbar-title p {
@@ -3533,7 +3533,7 @@ h2 em {
 .machinery-table-wrap {
   overflow-x: auto;
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: 0;
   background: var(--card);
   box-shadow: 0 14px 36px color-mix(in oklab, var(--foreground) 7%, transparent);
 }
@@ -3551,7 +3551,7 @@ h2 em {
   color: #ffffff;
   font-family: var(--font-display);
   font-size: 0.96rem;
-  font-weight: 800;
+  font-weight: 600;
   letter-spacing: 0.05em;
   text-transform: uppercase;
   text-align: left;
@@ -3651,7 +3651,7 @@ h2 em {
 .precon-media {
   position: relative;
   overflow: hidden;
-  border-radius: 12px;
+  border-radius: 0;
   aspect-ratio: 16 / 10;
   background: var(--muted);
   box-shadow: 0 18px 40px color-mix(in oklab, var(--foreground) 12%, transparent);
@@ -3679,12 +3679,12 @@ h2 em {
   height: 36px;
   padding-inline: 10px;
   place-items: center;
-  border-radius: 6px;
+  border-radius: 0;
   background: var(--primary);
   color: #ffffff;
   font-family: var(--font-display);
   font-size: 1rem;
-  font-weight: 800;
+  font-weight: 600;
   letter-spacing: 0.04em;
 }
 
@@ -3710,7 +3710,7 @@ h2 em {
   margin: 0;
   color: var(--vc-blue);
   font-size: clamp(1.75rem, 2.9vw, 2.45rem);
-  font-weight: 800;
+  font-weight: 600;
 }
 
 .precon-copy p {
@@ -3768,7 +3768,7 @@ h2 em {
   justify-content: flex-end;
   min-height: 360px;
   overflow: hidden;
-  border-radius: 12px;
+  border-radius: 0;
   background: var(--foreground);
   box-shadow: 0 14px 32px color-mix(in oklab, var(--foreground) 14%, transparent);
   transition: transform 280ms ease, box-shadow 280ms ease;
@@ -3820,12 +3820,12 @@ h2 em {
   left: 16px;
   z-index: 1;
   padding: 4px 11px;
-  border-radius: 5px;
+  border-radius: 0;
   background: var(--primary);
   color: #ffffff;
   font-family: var(--font-display);
   font-size: 0.9rem;
-  font-weight: 800;
+  font-weight: 600;
   letter-spacing: 0.05em;
 }
 
@@ -3839,7 +3839,7 @@ h2 em {
   margin: 0 0 8px;
   color: #ffffff;
   font-size: clamp(1.45rem, 2vw, 1.75rem);
-  font-weight: 800;
+  font-weight: 600;
   letter-spacing: 0.015em;
 }
 

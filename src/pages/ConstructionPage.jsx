@@ -1,4 +1,5 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { useEffect } from "react";
+import { Link } from "react-router-dom";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 
 import {
@@ -7,7 +8,7 @@ import {
   SiteHeader,
   delayStyle,
   useScrollReveal,
-} from "../components/site-chrome";
+} from "../components/SiteChrome";
 
 const constructionCategories = [
   {
@@ -61,30 +62,12 @@ const constructionCategories = [
   },
 ];
 
-export const Route = createFileRoute("/construction")({
-  head: () => ({
-    meta: [
-      { title: "Construction | Vaishnavi Construction" },
-      {
-        name: "description",
-        content:
-          "Construction capabilities at Vaishnavi Construction: Industrial Projects, High-Rise Buildings, Finishing Works, Precast, Pre-Engineered Buildings, and Maintenance Solutions.",
-      },
-      { property: "og:title", content: "Construction Services | Vaishnavi Construction" },
-      {
-        property: "og:description",
-        content:
-          "Explore our 6 core construction specialties delivered turnkey across Rajasthan, Haryana, and NCR.",
-      },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
-  component: ConstructionPage,
-});
-
-function ConstructionPage() {
+export default function ConstructionPage() {
   const revealReady = useScrollReveal();
+
+  useEffect(() => {
+    document.title = "Construction | Vaishnavi Construction";
+  }, []);
 
   return (
     <>

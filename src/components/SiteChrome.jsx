@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState, type CSSProperties } from "react";
-import { Link } from "@tanstack/react-router";
+import { useEffect, useRef, useState } from "react";
+import { Link } from "react-router-dom";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -16,8 +16,8 @@ import {
   X,
 } from "lucide-react";
 
-export function delayStyle(ms: number): CSSProperties {
-  return { "--reveal-delay": `${ms}ms` } as CSSProperties;
+export function delayStyle(ms) {
+  return { "--reveal-delay": `${ms}ms` };
 }
 
 export function useScrollReveal() {
@@ -25,7 +25,7 @@ export function useScrollReveal() {
 
   useEffect(() => {
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const targets = Array.from(document.querySelectorAll<HTMLElement>("[data-reveal]"));
+    const targets = Array.from(document.querySelectorAll("[data-reveal]"));
 
     if (reducedMotion || typeof IntersectionObserver === "undefined") {
       targets.forEach((el) => el.classList.add("is-visible"));
@@ -73,22 +73,10 @@ const quickLinks = [
   { label: "Contact Us", href: "/contact" },
 ];
 
-function NavDropdown({
-  label,
-  labelHref,
-  items,
-  isActive = false,
-  onNavigate,
-}: {
-  label: string;
-  labelHref?: string;
-  items: { label: string; href: string }[];
-  isActive?: boolean;
-  onNavigate: () => void;
-}) {
+function NavDropdown({ label, labelHref, items, isActive = false, onNavigate }) {
   const [open, setOpen] = useState(false);
-  const rootRef = useRef<HTMLDivElement | null>(null);
-  const closeTimer = useRef<number | null>(null);
+  const rootRef = useRef(null);
+  const closeTimer = useRef(null);
   const pinnedRef = useRef(false);
 
   const clearTimer = () => {
@@ -113,7 +101,7 @@ function NavDropdown({
     }
   };
 
-  const handleClick = () => {
+  const handleToggleClick = () => {
     clearTimer();
     if (
       open &&
@@ -129,8 +117,8 @@ function NavDropdown({
   };
 
   useEffect(() => {
-    const onPointerDown = (e: PointerEvent) => {
-      if (rootRef.current && !rootRef.current.contains(e.target as Node)) {
+    const onPointerDown = (e) => {
+      if (rootRef.current && !rootRef.current.contains(e.target)) {
         pinnedRef.current = false;
         setOpen(false);
       }
@@ -174,7 +162,7 @@ function NavDropdown({
             aria-label={`Toggle ${label} submenu`}
             aria-expanded={open}
             aria-haspopup="menu"
-            onClick={handleClick}
+            onClick={handleToggleClick}
           >
             <ChevronDown size={14} aria-hidden="true" />
           </button>
@@ -185,65 +173,33 @@ function NavDropdown({
           className={`nav-link nav-dropdown-trigger${isActive ? " is-current" : ""}`}
           aria-expanded={open}
           aria-haspopup="menu"
-          onClick={handleClick}
+          onClick={handleToggleClick}
         >
           <span>{label}</span>
           <ChevronDown size={14} aria-hidden="true" />
         </button>
       )}
       <div className="dropdown-panel" role="menu">
-        {items.map((item) => {
-          const isInternalRoute =
-            item.href.startsWith("/") && !item.href.includes("#");
-          return isInternalRoute ? (
-            <Link
-              key={item.href}
-              to={item.href}
-              role="menuitem"
-              onClick={() => {
-                pinnedRef.current = false;
-                setOpen(false);
-                onNavigate();
-              }}
-            >
-              {item.label}
-            </Link>
-          ) : (
-            <a
-              key={item.href}
-              href={item.href}
-              role="menuitem"
-              onClick={() => {
-                pinnedRef.current = false;
-                setOpen(false);
-                onNavigate();
-              }}
-            >
-              {item.label}
-            </a>
-          );
-        })}
+        {items.map((item) => (
+          <Link
+            key={item.label}
+            to={item.href}
+            role="menuitem"
+            onClick={() => {
+              pinnedRef.current = false;
+              setOpen(false);
+              onNavigate();
+            }}
+          >
+            {item.label}
+          </Link>
+        ))}
       </div>
     </div>
   );
 }
 
-export function SiteHeader({
-  activeRoute = "home",
-  headerTone = "dark-hero",
-}: {
-  activeRoute?:
-    | "home"
-    | "about"
-    | "machinery"
-    | "director-message"
-    | "pre-construction"
-    | "construction"
-    | "projects"
-    | "career"
-    | "contact";
-  headerTone?: "dark-hero" | "light-hero";
-}) {
+export function SiteHeader({ activeRoute = "home", headerTone = "dark-hero" }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const closeMenu = () => setMenuOpen(false);
@@ -349,7 +305,7 @@ export function SiteHeader({
   );
 }
 
-export function AboutShowcaseSection({ showReadMore = true }: { showReadMore?: boolean }) {
+export function AboutShowcaseSection({ showReadMore = true }) {
   return (
     <section className="about-section section-space" id="about" aria-labelledby="about-title">
       <div className="site-container about-grid">
@@ -477,7 +433,7 @@ function FounderPortrait() {
   );
 }
 
-export function LeadershipSection({ heading = "Leadership" }: { heading?: string }) {
+export function LeadershipSection({ heading = "Leadership" }) {
   return (
     <section className="founder-section section-space" id="founder" aria-labelledby="founder-title">
       <div className="site-container founder-grid">
@@ -583,10 +539,10 @@ export function SiteFooter() {
             <ul className="footer-links">
               {quickLinks.map((item) => (
                 <li key={item.label}>
-                  <a href={item.href}>
+                  <Link to={item.href}>
                     <ChevronRight size={14} aria-hidden="true" />
                     <span>{item.label}</span>
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>

@@ -1,4 +1,5 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { useEffect } from "react";
+import { Link } from "react-router-dom";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 
 import {
@@ -8,32 +9,14 @@ import {
   SiteHeader,
   delayStyle,
   useScrollReveal,
-} from "../components/site-chrome";
+} from "../components/SiteChrome";
 
-export const Route = createFileRoute("/director-message")({
-  head: () => ({
-    meta: [
-      { title: "Director Message | Vaishnavi Construction" },
-      {
-        name: "description",
-        content:
-          "Read the leadership message from Uma Datt Mishra, Founder & Managing Director of Vaishnavi Construction.",
-      },
-      { property: "og:title", content: "Director Message | Vaishnavi Construction" },
-      {
-        property: "og:description",
-        content:
-          "Insights and commitment to engineering excellence from Founder & Managing Director Uma Datt Mishra.",
-      },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
-  component: DirectorMessagePage,
-});
-
-function DirectorMessagePage() {
+export default function DirectorMessagePage() {
   const revealReady = useScrollReveal();
+
+  useEffect(() => {
+    document.title = "Director Message | Vaishnavi Construction";
+  }, []);
 
   return (
     <>

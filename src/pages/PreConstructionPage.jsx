@@ -1,4 +1,5 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { useEffect } from "react";
+import { Link } from "react-router-dom";
 import { ArrowRight, ArrowUpRight, CalendarClock, Compass, PenTool } from "lucide-react";
 
 import {
@@ -7,7 +8,7 @@ import {
   SiteHeader,
   delayStyle,
   useScrollReveal,
-} from "../components/site-chrome";
+} from "../components/SiteChrome";
 
 const preConstructionSteps = [
   {
@@ -54,30 +55,12 @@ const preConstructionSteps = [
   },
 ];
 
-export const Route = createFileRoute("/pre-construction")({
-  head: () => ({
-    meta: [
-      { title: "Pre-Construction | Vaishnavi Construction" },
-      {
-        name: "description",
-        content:
-          "Pre-construction services by Vaishnavi Construction: architectural and structural Design, Planning & Scheduling, and accurate Land Surveys.",
-      },
-      { property: "og:title", content: "Pre-Construction Services | Vaishnavi Construction" },
-      {
-        property: "og:description",
-        content:
-          "Start every build with clarity through Design, Planning & Scheduling, and precision Land Survey services.",
-      },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
-  component: PreConstructionPage,
-});
-
-function PreConstructionPage() {
+export default function PreConstructionPage() {
   const revealReady = useScrollReveal();
+
+  useEffect(() => {
+    document.title = "Pre-Construction | Vaishnavi Construction";
+  }, []);
 
   return (
     <>
