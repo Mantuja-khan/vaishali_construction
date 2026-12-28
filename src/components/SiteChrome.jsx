@@ -68,7 +68,8 @@ const quickLinks = [
   { label: "About Us", href: "/about" },
   { label: "Pre-Construction", href: "/pre-construction" },
   { label: "Construction", href: "/construction" },
-  { label: "Our Projects", href: "/projects" },
+  { label: "Gallery", href: "/gallery" },
+  { label: "Certificates", href: "/certificates" },
   { label: "Career", href: "/career" },
   { label: "Contact Us", href: "/contact" },
 ];
@@ -263,11 +264,13 @@ export function SiteHeader({ activeRoute = "home", headerTone = "dark-hero" }) {
             isActive={
               activeRoute === "about" ||
               activeRoute === "machinery" ||
-              activeRoute === "director-message"
+              activeRoute === "director-message" ||
+              activeRoute === "certificates"
             }
             items={[
               { label: "Machinery", href: "/machinery" },
               { label: "Director Message", href: "/director-message" },
+              { label: "Certificates", href: "/certificates" },
             ]}
             onNavigate={closeMenu}
           />
@@ -277,17 +280,17 @@ export function SiteHeader({ activeRoute = "home", headerTone = "dark-hero" }) {
             items={[
               { label: "Pre Construction", href: "/pre-construction" },
               { label: "Construction", href: "/construction" },
-              { label: "Ongoing Projects", href: "/projects" },
-              { label: "Completed Projects", href: "/projects" },
+              { label: "Ongoing Projects", href: "/projects?type=ongoing" },
+              { label: "Completed Projects", href: "/projects?type=completed" },
             ]}
             onNavigate={closeMenu}
           />
           <Link
-            className={`nav-link${activeRoute === "projects" ? " is-current" : ""}`}
-            to="/projects"
+            className={`nav-link${activeRoute === "gallery" ? " is-current" : ""}`}
+            to="/gallery"
             onClick={closeMenu}
           >
-            Our Projects
+            Gallery
           </Link>
           <Link
             className={`nav-link${activeRoute === "career" ? " is-current" : ""}`}
@@ -363,7 +366,7 @@ export function VisionMissionSection() {
           <p className="eyebrow"><span /> Our commitment</p>
           <h2 id="vm-title">Our <em>Commitment</em></h2>
           <p className="commitment-copy">
-            At Vaishnavi Construction, we are committed to transforming ideas into strong and sustainable structures. Since our inception in 2018, we have focused on delivering projects with precision, quality, and timely execution. The continued trust and repeat business from our clients reflect our dedication to excellence and customer satisfaction.
+            At Vaishnavi Construction, we are committed to transforming ideas into strong and sustainable structures. Since our inception in 2025, we have focused on delivering projects with precision, quality, and timely execution. The continued trust and repeat business from our clients reflect our dedication to excellence and customer satisfaction.
           </p>
         </div>
 
@@ -447,14 +450,14 @@ export function LeadershipSection({ heading = "Leadership" }) {
               ))}
             </span>
             <span className="founder-rating-text">
-              91% Repetitive Clients · Trusted by 190+ Industries
+              91% Repeat Customers · Trusted by 190+ Industries
             </span>
           </div>
           <p className="founder-quote">
-            Vaishnavi Construction, established in 2015, is a fast-growing company providing turnkey, one-stop solutions to customers in constructing any kind of project. At Vaishnavi Construction, we understand the complex challenges that our customers face as they conceptualize, plan, and execute their building projects. We also know how important it is to get it right the first time. We are one of the fastest-growing construction firms with an annual turnover of ₹50 Cr, located at Bhiwadi, Haryana.
+            Vaishnavi Construction, established in 2015, is a fast-growing company providing turnkey, one-stop solutions to customers in constructing any kind of project. At Vaishnavi Construction, we understand the complex challenges that our customers face as they conceptualize, plan, and execute their building projects. We also know how important it is to get it right the first time. We are one of the fastest-growing construction firms with an annual turnover of ₹50 Cr, located at Bhiwadi, Rajasthan .
           </p>
           <p className="founder-quote founder-quote-secondary">
-            As an industry professional, our experienced and dedicated team of strong and efficient Architects, Structural Designers, Project Managers, and Execution Team provides clients with innovative and protective engineering solutions, adding value from start to finish.
+            As an industry professionals, our experienced and dedicated team of strong and efficient Architects, Structural Designers, Project Managers, and Execution Team provides clients with innovative and protective engineering solutions, adding value from start to finish.
           </p>
           <div className="founder-meta">
             <strong>Uma Datt Mishra</strong>

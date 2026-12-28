@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowUpRight, Search, Wrench } from "lucide-react";
+import { ArrowUpRight, ChevronLeft, ChevronRight, Expand, Search, Wrench, X } from "lucide-react";
 
 import {
   FloatingActions,
@@ -9,6 +9,19 @@ import {
   delayStyle,
   useScrollReveal,
 } from "../components/SiteChrome";
+
+const machineryImageModules = import.meta.glob(
+  "../assets/machinery/*.{jpg,jpeg,png,webp,JPG,JPEG,PNG,WEBP}",
+  { eager: true, import: "default" },
+);
+
+const machineryPhotos = Object.entries(machineryImageModules)
+  .sort(([a], [b]) => a.localeCompare(b, undefined, { numeric: true, sensitivity: "base" }))
+  .map(([, src], idx) => ({
+    src,
+    alt: `Vaishnavi Construction machinery and equipment — Photo ${idx + 1}`,
+    index: idx,
+  }));
 
 const machineryList = [
   { sno: "1", name: "Automatic concrete mixer batching plant (22 cum/hrs.)", qty: "01 Nos" },
@@ -59,10 +72,41 @@ const machineryList = [
 export default function MachineryPage() {
   const revealReady = useScrollReveal();
   const [query, setQuery] = useState("");
+  const [activePhotoIndex, setActivePhotoIndex] = useState(null);
 
   useEffect(() => {
     document.title = "Machinery | Vaishnavi Construction";
   }, []);
+
+  useEffect(() => {
+    if (activePhotoIndex === null) return;
+
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    const onKeyDown = (e) => {
+      if (e.key === "Escape") {
+        setActivePhotoIndex(null);
+      } else if (e.key === "ArrowRight") {
+        setActivePhotoIndex((prev) =>
+          prev === null ? null : (prev + 1) % machineryPhotos.length,
+        );
+      } else if (e.key === "ArrowLeft") {
+        setActivePhotoIndex((prev) =>
+          prev === null ? null : (prev - 1 + machineryPhotos.length) % machineryPhotos.length,
+        );
+      }
+    };
+
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [activePhotoIndex]);
+
+  const activePhoto =
+    activePhotoIndex !== null ? machineryPhotos[activePhotoIndex] || null : null;
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -134,6 +178,46 @@ export default function MachineryPage() {
           </div>
         </section>
 
+        {machineryPhotos.length > 0 && (
+          <section
+            className="gallery-section section-space"
+            id="machinery-photos"
+            aria-labelledby="machinery-photos-title"
+          >
+            <div className="site-container">
+              <div className="gallery-group-header" data-reveal="fade-up">
+                <div>
+                  <p className="eyebrow">
+                    <span /> On-site fleet
+                  </p>
+                  <h2 id="machinery-photos-title" className="gallery-group-title">
+                    Machinery
+                  </h2>
+                </div>
+                <span className="gallery-group-count">
+                  {machineryPhotos.length} {machineryPhotos.length === 1 ? "Photo" : "Photos"}
+                </span>
+              </div>
+              <div className="gallery-grid" data-reveal="fade-up" style={delayStyle(80)}>
+                {machineryPhotos.map((photo, idx) => (
+                  <button
+                    key={photo.src}
+                    type="button"
+                    className="gallery-card"
+                    aria-label={`Open ${photo.alt}`}
+                    onClick={() => setActivePhotoIndex(idx)}
+                  >
+                    <img src={photo.src} alt={photo.alt} loading="lazy" decoding="async" />
+                    <span className="gallery-card-overlay" aria-hidden="true">
+                      <Expand size={18} />
+                    </span>
+                  </button>
+                ))}
+              </div>
+            </div>
+          </section>
+        )}
+
         <section className="machinery-table-section section-space" id="equipment-list" aria-labelledby="equipment-list-title">
           <div className="site-container">
             <div className="machinery-toolbar" data-reveal="fade-up">
@@ -194,6 +278,65 @@ export default function MachineryPage() {
 
         <SiteFooter />
       </main>
+
+      {activePhoto && (
+        <div
+          className="gallery-lightbox"
+          role="dialog"
+          aria-modal="true"
+          aria-label={activePhoto.alt}
+          onClick={() => setActivePhotoIndex(null)}
+        >
+          <div className="gallery-lightbox-inner" onClick={(e) => e.stopPropagation()}>
+            <div className="gallery-lightbox-top">
+              <div className="gallery-lightbox-meta">
+                <strong>Machinery</strong>
+                <span>
+                  {activePhoto.index + 1} / {machineryPhotos.length}
+                </span>
+              </div>
+              <button
+                type="button"
+                className="gallery-lightbox-close"
+                aria-label="Close image viewer"
+                onClick={() => setActivePhotoIndex(null)}
+              >
+                <X size={20} />
+              </button>
+            </div>
+
+            <div className="gallery-lightbox-stage">
+              <button
+                type="button"
+                className="gallery-lightbox-nav gallery-lightbox-prev"
+                aria-label="Previous photo"
+                onClick={() =>
+                  setActivePhotoIndex((prev) =>
+                    prev === null
+                      ? null
+                      : (prev - 1 + machineryPhotos.length) % machineryPhotos.length,
+                  )
+                }
+              >
+                <ChevronLeft size={24} />
+              </button>
+              <img src={activePhoto.src} alt={activePhoto.alt} />
+              <button
+                type="button"
+                className="gallery-lightbox-nav gallery-lightbox-next"
+                aria-label="Next photo"
+                onClick={() =>
+                  setActivePhotoIndex((prev) =>
+                    prev === null ? null : (prev + 1) % machineryPhotos.length,
+                  )
+                }
+              >
+                <ChevronRight size={24} />
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
 
       <FloatingActions />
     </>

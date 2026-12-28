@@ -8,6 +8,8 @@ import DirectorMessagePage from "./pages/DirectorMessagePage";
 import PreConstructionPage from "./pages/PreConstructionPage";
 import ConstructionPage from "./pages/ConstructionPage";
 import ProjectsPage from "./pages/ProjectsPage";
+import GalleryPage from "./pages/GalleryPage";
+import CertificatesPage from "./pages/CertificatesPage";
 import CareerPage from "./pages/CareerPage";
 import ContactPage from "./pages/ContactPage";
 
@@ -62,6 +64,8 @@ export function AppRoutes() {
         <Route path="/pre-construction" element={<PreConstructionPage />} />
         <Route path="/construction" element={<ConstructionPage />} />
         <Route path="/projects" element={<ProjectsPage />} />
+        <Route path="/gallery" element={<GalleryPage />} />
+        <Route path="/certificates" element={<CertificatesPage />} />
         <Route path="/career" element={<CareerPage />} />
         <Route path="/contact" element={<ContactPage />} />
         <Route path="*" element={<NotFoundPage />} />
