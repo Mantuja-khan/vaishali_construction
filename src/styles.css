@@ -1609,6 +1609,25 @@ h2 em {
   height: auto;
 }
 
+.project-image-btn {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  text-align: left;
+  cursor: pointer;
+}
+
+.project-image-btn:hover .gallery-card-overlay,
+.project-image-btn:focus-visible .gallery-card-overlay {
+  opacity: 1;
+}
+
+.project-image-btn:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
 .project-card {
   position: relative;
   min-height: 360px;
@@ -4342,6 +4361,110 @@ h2 em {
 @media (max-width: 560px) {
   .certificate-meta-grid {
     grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================================================
+   About Page — Compact List of Repeated Clients (sharp straight corners)
+   ========================================================================== */
+.repeated-clients-section {
+  padding: clamp(44px, 5vw, 68px) 0;
+  background: #f5f6f8;
+  border-top: 1px solid var(--border);
+}
+
+.repeated-clients-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 18px;
+  padding-bottom: 16px;
+  margin-bottom: 24px;
+  border-bottom: 2px solid var(--foreground);
+}
+
+.repeated-clients-head h2 {
+  margin: 6px 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.55rem, 2.5vw, 2.15rem);
+  font-weight: 600;
+  line-height: 1.1;
+  color: var(--foreground);
+}
+
+.repeated-clients-head h2 em {
+  font-style: normal;
+  color: var(--primary);
+}
+
+.repeated-clients-badge {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 12px;
+  background: var(--vc-blue);
+  color: #ffffff;
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  border-radius: 0;
+}
+
+.repeated-clients-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.repeated-client-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 13px 16px;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--primary);
+  border-radius: 0;
+  transition: border-color 180ms ease, transform 180ms ease;
+}
+
+.repeated-client-item:hover {
+  border-color: var(--vc-blue);
+  border-left-color: var(--vc-blue);
+  transform: translateX(3px);
+}
+
+.repeated-client-num {
+  flex: 0 0 auto;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--vc-blue);
+}
+
+.repeated-client-name {
+  font-size: 0.88rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--foreground);
+}
+
+@media (max-width: 720px) {
+  .repeated-clients-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .repeated-clients-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
   }
 }
 

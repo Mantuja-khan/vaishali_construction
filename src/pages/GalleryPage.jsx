@@ -15,11 +15,12 @@ const galleryImageModules = import.meta.glob(
     "../assets/*/*.{jpg,jpeg,png,webp,JPG,JPEG,PNG,WEBP}",
     "!../assets/MS VECTUS POLYMERS PVT. LTD/*",
     "!../assets/machinery/*",
+    "!../assets/images/*",
   ],
   { eager: true, import: "default" },
 );
 
-const EXCLUDED_FOLDERS = new Set(["MS VECTUS POLYMERS PVT. LTD", "machinery"]);
+const EXCLUDED_FOLDERS = new Set(["MS VECTUS POLYMERS PVT. LTD", "machinery", "images"]);
 
 function cleanFolderHeading(rawName) {
   // Strip stray trailing download/copy suffix ("1" or ".1") from WhatsApp/ZIP folder names
