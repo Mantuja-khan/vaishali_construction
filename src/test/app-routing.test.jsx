@@ -73,12 +73,12 @@ describe("App routing", () => {
       </MemoryRouter>,
     );
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(/Ongoing Projects/i);
-    expect(screen.getAllByRole("img", { name: /^Ongoing project \d+$/i })).toHaveLength(5);
+    expect(screen.getAllByRole("img", { name: /^Ongoing project \d+$/i })).toHaveLength(7);
     fireEvent.click(screen.getByRole("button", { name: /Open Ongoing project 1/i }));
     expect(screen.getByRole("dialog", { name: /Ongoing project 1/i })).toBeInTheDocument();
-    expect(screen.getByText("1 / 5")).toBeInTheDocument();
+    expect(screen.getByText("1 / 7")).toBeInTheDocument();
     fireEvent.keyDown(window, { key: "ArrowRight" });
-    expect(screen.getByText("2 / 5")).toBeInTheDocument();
+    expect(screen.getByText("2 / 7")).toBeInTheDocument();
     fireEvent.keyDown(window, { key: "Escape" });
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
     unmount();

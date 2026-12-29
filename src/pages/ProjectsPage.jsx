@@ -10,7 +10,7 @@ import {
   useScrollReveal,
 } from "../components/SiteChrome";
 
-const projectImageModules = import.meta.glob("../assets/images/*.png", {
+const projectImageModules = import.meta.glob("../assets/images/*.{png,jpg,jpeg,PNG,JPG,JPEG}", {
   eager: true,
   import: "default",
 });
@@ -30,6 +30,8 @@ const ongoingFileNames = [
   "Screenshot 2026-12-29 104717.png", // M/S PEPTECH BIOSCIENCES LTD. (UNIT-I) (Moved to Ongoing)
   "Screenshot 2026-12-29 104731.png", // M/S PEPTECH BIOSCIENCES LTD. (UNIT-II) (Ongoing)
   "Screenshot 2026-12-29 104748.png", // M/S PEPTECH BIOSCIENCES LTD. (UNIT-III) (Ongoing)
+  "ongoing-meteor-warehousing.jpg",   // METEOR WAREHOUSING PVT. LTD. (Ongoing)
+  "ongoing-vectus-polymers.jpg",      // VECTUS POLYMERS PVT. LTD. (Ongoing)
 ];
 
 // Status === "Completed" or "Not specified" (plus Chemie Products moved from Ongoing)
