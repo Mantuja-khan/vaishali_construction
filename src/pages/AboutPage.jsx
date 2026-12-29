@@ -29,7 +29,7 @@ export default function AboutPage() {
   const revealReady = useScrollReveal();
 
   useEffect(() => {
-    document.title = "About Us | Vaishnavi Construction";
+    document.title = "About Us | Vaishnavi Buildwell Pvt. Ltd.";
   }, []);
 
   return (
@@ -59,7 +59,7 @@ export default function AboutPage() {
               Building lasting value <em>with precision.</em>
             </h1>
             <p className="page-cta-hero-copy hero-animate" style={delayStyle(260)}>
-              From early planning to final handover, Vaishnavi Construction delivers turnkey civil, commercial, industrial, and residential projects across Rajasthan.
+              From early planning to final handover, Vaishnavi Buildwell Pvt. Ltd. delivers turnkey civil, commercial, industrial, and residential projects across Rajasthan.
             </p>
             <div className="page-cta-actions hero-animate" style={delayStyle(340)}>
               <Link className="button button-primary" to="/contact">

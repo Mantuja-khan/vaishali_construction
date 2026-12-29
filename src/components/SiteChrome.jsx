@@ -316,7 +316,7 @@ export function AboutShowcaseSection({ showReadMore = true }) {
           <p className="eyebrow"><span /> Est. 2015 · Bhiwadi, Rajasthan</p>
           <h2 id="about-title">About our <em>company</em></h2>
           <p className="body-copy">
-            Vaishnavi Construction, established in 2015, is a fast-growing company providing a turnkey, one-stop solution to customers in constructing any kind of project. At Vaishnavi Construction, we understand the complex challenges that our customers face as they conceptualize, plan, and execute their building projects. We also know how important it is to get it right the first time. We are a fast-growing construction firm with an annual turnover of ₹50 Cr, located in Bhiwadi, Rajasthan.
+            Vaishnavi Buildwell Pvt. Ltd., established in 2015, is a fast-growing company providing a turnkey, one-stop solution to customers in constructing any kind of project. At Vaishnavi Buildwell Pvt. Ltd., we understand the complex challenges that our customers face as they conceptualize, plan, and execute their building projects. We also know how important it is to get it right the first time. We are a fast-growing construction firm with an annual turnover of ₹50 Cr, located in Bhiwadi, Rajasthan.
           </p>
           {showReadMore && (
             <Link className="button button-primary about-cta" to="/about">
