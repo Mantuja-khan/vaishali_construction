@@ -26,7 +26,7 @@ describe("App routing", () => {
     expect(screen.getByRole("heading", { level: 2, name: /^Machinery$/i })).toBeInTheDocument();
     expect(
       screen.getAllByRole("img", { name: /Vaishnavi Construction machinery and equipment/i }),
-    ).toHaveLength(10);
+    ).toHaveLength(11);
   });
 
   it("renders the gallery page on /gallery with folder headings", () => {
@@ -44,8 +44,14 @@ describe("App routing", () => {
       screen.getByRole("heading", { level: 2, name: /MS VECTUS POLYMERS PVT\. LTD/i }),
     ).toBeInTheDocument();
     expect(
-      screen.getAllByRole("heading", { level: 2, name: /MS VECTUS POLYMERS PVT\. LTD/i }),
+      screen.getAllByRole("heading", { level: 2, name: /^MS VECTUS POLYMERS PVT\. LTD$/i }),
     ).toHaveLength(1);
+    expect(
+      screen.getByRole("heading", {
+        level: 2,
+        name: /VECTUS POLYMERS PVT\. LTD\. SULTANPUR UP \(ONGOING\)/i,
+      }),
+    ).toBeInTheDocument();
     expect(
       screen.getAllByRole("link", { name: /^Gallery$/i }).length,
     ).toBeGreaterThanOrEqual(2);
